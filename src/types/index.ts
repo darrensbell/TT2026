@@ -1,9 +1,9 @@
 export interface EventSummary {
-  event_name: string;
-  total_tickets_sold: number;
-  total_comp_tickets: number;
-  total_gross_value: number;
-  average_ticket_price: number;
+  event_name: string | null;
+  total_tickets_sold: number | null;
+  total_comp_tickets: number | null;
+  total_gross_value: number | null;
+  average_ticket_price: number | null;
 }
 
 export interface Last7DaysSales {

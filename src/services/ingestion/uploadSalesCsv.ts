@@ -78,7 +78,7 @@ export const processCsvData = async (
           reject(err);
         }
       },
-      error: (err) => {
+      error: (err: any) => {
         reject(new Error(`CSV Parsing Error: ${err.message}`));
       }
     });

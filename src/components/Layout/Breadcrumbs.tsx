@@ -26,7 +26,7 @@ const Breadcrumbs: React.FC = () => {
         Systems
       </Link>
       
-      {pathnames.map((val, idx) => {
+      {pathnames.map((val: string, idx: number) => {
         const url = `/${pathnames.slice(0, idx + 1).join('/')}`;
         const isLast = idx === pathnames.length - 1;
         const label = getLabel(val);
