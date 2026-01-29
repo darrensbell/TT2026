@@ -1,4 +1,3 @@
-
 import { supabase } from '../../supabaseClient/client';
 import { WidgetConfig } from '../../types';
 
@@ -25,13 +24,14 @@ export const getDashboardLayout = async (): Promise<WidgetConfig[] | null> => {
 };
 
 export const saveDashboardLayout = async (layout: WidgetConfig[]) => {
-  const { error } = await supabase
-    .from('user_preferences')
-    .upsert({
+  const { error } = await supabase.from('user_preferences').upsert(
+    {
       preference_key: PREF_KEY,
       config: layout,
-      updated_at: new Date().toISOString()
-    }, { onConflict: 'preference_key' });
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'preference_key' }
+  );
 
   if (error) {
     console.error('Failed to save layout preferences:', error);

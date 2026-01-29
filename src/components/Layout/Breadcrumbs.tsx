@@ -21,23 +21,29 @@ const Breadcrumbs: React.FC = () => {
 
   return (
     <nav className="flex items-center gap-3 text-[9px] font-black uppercase tracking-[0.3em]">
-      <Link to="/dashboard" className="text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2">
+      <Link
+        to="/dashboard"
+        className="text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2"
+      >
         <Activity className="w-3 h-3" />
         Systems
       </Link>
-      
+
       {pathnames.map((val: string, idx: number) => {
         const url = `/${pathnames.slice(0, idx + 1).join('/')}`;
         const isLast = idx === pathnames.length - 1;
         const label = getLabel(val);
-        
+
         return (
           <React.Fragment key={url}>
             <ChevronRight className="w-2.5 h-2.5 text-slate-800" />
             {isLast ? (
               <span className="text-white truncate max-w-[200px]">{label}</span>
             ) : (
-              <Link to={url} className="text-slate-500 hover:text-indigo-400 transition-colors">
+              <Link
+                to={url}
+                className="text-slate-500 hover:text-indigo-400 transition-colors"
+              >
                 {label}
               </Link>
             )}

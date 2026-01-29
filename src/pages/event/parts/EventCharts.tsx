@@ -1,4 +1,3 @@
-
 import React from 'react';
 import EventSalesChart from './EventSalesChart';
 import CumulativePacingChart from './CumulativePacingChart';
@@ -17,13 +16,16 @@ const EventCharts: React.FC<Props> = ({ data }) => {
       <div className="h-full">
         <EventSalesChart data={data.salesHistory || []} />
       </div>
-      
+
       <div className="flex flex-col gap-4">
-        <CumulativePacingChart data={data.cumulative || []} stackedData={data.cumulativeStacked} />
-        <LifecycleDNA 
-           eventName={data.summary?.event_name || ''} 
-           onSaleDate={onSaleDate} 
-           history={data.salesHistory || []} 
+        <CumulativePacingChart
+          data={data.cumulative || []}
+          stackedData={data.cumulativeStacked}
+        />
+        <LifecycleDNA
+          eventName={data.summary?.event_name || ''}
+          onSaleDate={onSaleDate}
+          history={data.salesHistory || []}
         />
       </div>
     </div>

@@ -10,17 +10,17 @@ interface Props {
   eventCount: number;
 }
 
-const WelcomeHero: React.FC<Props> = ({ 
-  yesterdayRevenue, 
-  yesterdayTickets, 
+const WelcomeHero: React.FC<Props> = ({
+  yesterdayRevenue,
+  yesterdayTickets,
   revenueChange,
-  eventCount 
+  eventCount,
 }) => {
   const getGreeting = () => {
     const hrs = new Date().getHours();
-    if (hrs < 12) return "Good Morning";
-    if (hrs < 18) return "Good Afternoon";
-    return "Good Evening";
+    if (hrs < 12) return 'Good Morning';
+    if (hrs < 18) return 'Good Afternoon';
+    return 'Good Evening';
   };
 
   return (
@@ -38,7 +38,8 @@ const WelcomeHero: React.FC<Props> = ({
             {getGreeting()}, Darren.
           </h1>
           <p className="text-blue-100/60 text-xl font-medium leading-relaxed">
-            Portfolio monitoring is active for <strong className="text-white">{eventCount} productions</strong>. 
+            Portfolio monitoring is active for{' '}
+            <strong className="text-white">{eventCount} productions</strong>.
             Market activity detected across all primary nodes.
           </p>
         </div>
@@ -52,8 +53,14 @@ const WelcomeHero: React.FC<Props> = ({
             <div className="text-4xl font-black text-white tabular-nums tracking-tighter mb-3">
               {formatCurrency(yesterdayRevenue)}
             </div>
-            <div className={`flex items-center gap-2 text-xs font-black uppercase tracking-widest ${revenueChange >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {revenueChange >= 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
+            <div
+              className={`flex items-center gap-2 text-xs font-black uppercase tracking-widest ${revenueChange >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}
+            >
+              {revenueChange >= 0 ? (
+                <ArrowUpRight className="w-4 h-4" />
+              ) : (
+                <ArrowDownRight className="w-4 h-4" />
+              )}
               {Math.abs(revenueChange)}% vs Prior
             </div>
           </div>
@@ -65,7 +72,9 @@ const WelcomeHero: React.FC<Props> = ({
             <div className="text-4xl font-black text-white tabular-nums tracking-tighter mb-3">
               {formatNumber(yesterdayTickets)}
             </div>
-            <p className="text-blue-200/40 text-[10px] font-black uppercase tracking-[0.2em]">Tickets Banked</p>
+            <p className="text-blue-200/40 text-[10px] font-black uppercase tracking-[0.2em]">
+              Tickets Banked
+            </p>
           </div>
         </div>
       </div>

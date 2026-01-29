@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Wifi, WifiOff } from 'lucide-react';
 
@@ -31,8 +30,12 @@ const NetworkToast: React.FC = () => {
             <WifiOff className="w-4 h-4 text-red-400" />
           </div>
           <div>
-            <p className="text-xs font-bold text-red-100 uppercase tracking-wide">Connection Lost</p>
-            <p className="text-[10px] text-red-300">Using cached data. Actions queued.</p>
+            <p className="text-xs font-bold text-red-100 uppercase tracking-wide">
+              Connection Lost
+            </p>
+            <p className="text-[10px] text-red-300">
+              Using cached data. Actions queued.
+            </p>
           </div>
         </div>
       </div>
@@ -47,8 +50,12 @@ const NetworkToast: React.FC = () => {
             <Wifi className="w-4 h-4 text-emerald-400" />
           </div>
           <div>
-            <p className="text-xs font-bold text-emerald-100 uppercase tracking-wide">Back Online</p>
-            <p className="text-[10px] text-emerald-300">Syncing latest data...</p>
+            <p className="text-xs font-bold text-emerald-100 uppercase tracking-wide">
+              Back Online
+            </p>
+            <p className="text-[10px] text-emerald-300">
+              Syncing latest data...
+            </p>
           </div>
         </div>
       </div>

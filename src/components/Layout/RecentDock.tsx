@@ -16,16 +16,20 @@ const RecentDock: React.FC = () => {
         <Clock className="w-3 h-3" /> Recent
       </div>
       <div className="space-y-1">
-        {recents.slice(1).map((page) => ( // Skip first as it's likely current
-          <Link
-            key={page.path}
-            to={page.path}
-            className="group flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-white/5 transition-all"
-          >
-            <CornerDownRight className="w-3 h-3 text-slate-600 group-hover:text-indigo-400 transition-colors" />
-            <span className="truncate">{page.label}</span>
-          </Link>
-        ))}
+        {recents.slice(1).map(
+          (
+            page // Skip first as it's likely current
+          ) => (
+            <Link
+              key={page.path}
+              to={page.path}
+              className="group flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-white/5 transition-all"
+            >
+              <CornerDownRight className="w-3 h-3 text-slate-600 group-hover:text-indigo-400 transition-colors" />
+              <span className="truncate">{page.label}</span>
+            </Link>
+          )
+        )}
       </div>
     </div>
   );

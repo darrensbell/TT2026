@@ -15,7 +15,7 @@ const parseDateTime = (dateStr: string) => {
       const dParts = datePart.split('/');
       if (dParts.length !== 3) return null;
       day = parseInt(dParts[0], 10);
-      month = parseInt(dParts[1], 10) - 1; 
+      month = parseInt(dParts[1], 10) - 1;
       year = parseInt(dParts[2], 10);
     } else if (datePart.includes('-')) {
       const dParts = datePart.split('-');
@@ -26,7 +26,7 @@ const parseDateTime = (dateStr: string) => {
     } else {
       return null;
     }
-    
+
     const timeParts = timePart.split(':');
     const hour = parseInt(timeParts[0] || '0', 10);
     const minute = parseInt(timeParts[1] || '0', 10);
@@ -38,7 +38,15 @@ const parseDateTime = (dateStr: string) => {
     return {
       isoTimestamp: dateObj.toISOString(),
       dateOnly: `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-      dayOfWeek: ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'][dateObj.getUTCDay()]
+      dayOfWeek: [
+        'SUNDAY',
+        'MONDAY',
+        'TUESDAY',
+        'WEDNESDAY',
+        'THURSDAY',
+        'FRIDAY',
+        'SATURDAY',
+      ][dateObj.getUTCDay()],
     };
   } catch {
     return null;
@@ -60,10 +68,10 @@ const cleanInt = (val: string | number | null | undefined): number => {
 };
 
 export const REQUIRED_HEADERS = [
-  'Event Name', 
-  'Transaction Completed Date Time', 
-  'Sold Tickets', 
-  'Sold Gross Value'
+  'Event Name',
+  'Transaction Completed Date Time',
+  'Sold Tickets',
+  'Sold Gross Value',
 ];
 
 export const OPTIONAL_HEADERS = [
@@ -72,24 +80,24 @@ export const OPTIONAL_HEADERS = [
   'Performance Date Time',
   'Performance Start Time',
   'Transaction Completed At',
-  'Comp Tickets'
+  'Comp Tickets',
 ];
 
 export const ALL_SUPPORTED_HEADERS = [...REQUIRED_HEADERS, ...OPTIONAL_HEADERS];
 
 export const checkHeaders = (fields: string[]): string[] => {
-  return REQUIRED_HEADERS.filter(h => !fields.includes(h));
+  return REQUIRED_HEADERS.filter((h) => !fields.includes(h));
 };
 
 export const validateAndTransform = async (
-  rows: any[], 
-  fields: string[], 
+  rows: any[],
+  fields: string[],
   columnMapping?: Record<string, string>
 ) => {
-  const normalizedRows = rows.map(row => {
+  const normalizedRows = rows.map((row) => {
     if (!columnMapping) return row;
     const newRow: any = {};
-    ALL_SUPPORTED_HEADERS.forEach(sysKey => {
+    ALL_SUPPORTED_HEADERS.forEach((sysKey) => {
       const csvKey = columnMapping[sysKey];
       if (csvKey && row[csvKey] !== undefined) {
         newRow[sysKey] = row[csvKey];
@@ -101,14 +109,16 @@ export const validateAndTransform = async (
   if (!columnMapping) {
     const missingHeaders = checkHeaders(fields);
     if (missingHeaders.length > 0) {
-      const err: any = new Error(`Missing columns: ${missingHeaders.join(', ')}`);
+      const err: any = new Error(
+        `Missing columns: ${missingHeaders.join(', ')}`
+      );
       err.code = 'MISSING_HEADERS';
       err.found = fields;
       throw err;
     }
   }
 
-  if (normalizedRows.length === 0) throw new Error("File is empty.");
+  if (normalizedRows.length === 0) throw new Error('File is empty.');
 
   const errors: string[] = [];
   const transformedData: any[] = [];
@@ -117,13 +127,15 @@ export const validateAndTransform = async (
 
   for (let i = 0; i < normalizedRows.length; i++) {
     const row = normalizedRows[i];
-    const rowNum = i + 2; 
+    const rowNum = i + 2;
 
     if (!row['Event Name']) continue;
 
     const transDT = parseDateTime(row['Transaction Completed Date Time']);
     if (!transDT) {
-      errors.push(`Row ${rowNum}: Invalid Transaction Date '${row['Transaction Completed Date Time']}'`);
+      errors.push(
+        `Row ${rowNum}: Invalid Transaction Date '${row['Transaction Completed Date Time']}'`
+      );
       continue;
     }
 
@@ -132,8 +144,8 @@ export const validateAndTransform = async (
     const comp_tickets = cleanInt(row['Comp Tickets']);
 
     if (isNaN(sold_gross_value) || isNaN(sold_tickets)) {
-       errors.push(`Row ${rowNum}: Invalid numeric values`);
-       continue;
+      errors.push(`Row ${rowNum}: Invalid numeric values`);
+      continue;
     }
 
     const perfDT = parseDateTime(row['Performance Date Time']);
@@ -155,14 +167,20 @@ export const validateAndTransform = async (
 
     const channel = row['Channel Name'] || null;
     const priceBand = row['Price Band Name'] || null;
-    
+
     const baseFingerprint = `${eventName}|${transDT.isoTimestamp}|${perfDT?.isoTimestamp || 'null'}|${sold_tickets}|${sold_gross_value}|${channel || 'null'}|${priceBand || 'null'}`;
     const currentCount = rowOccurrenceMap.get(baseFingerprint) || 0;
     rowOccurrenceMap.set(baseFingerprint, currentCount + 1);
 
     const sales_id = await generateDeterministicId(
-      eventName, transDT.isoTimestamp, perfDT?.isoTimestamp || null,
-      sold_tickets, sold_gross_value, channel, priceBand, currentCount
+      eventName,
+      transDT.isoTimestamp,
+      perfDT?.isoTimestamp || null,
+      sold_tickets,
+      sold_gross_value,
+      channel,
+      priceBand,
+      currentCount
     );
 
     transformedData.push({
@@ -176,12 +194,12 @@ export const validateAndTransform = async (
       sold_tickets,
       comp_tickets,
       sold_gross_value,
-      sales_id, 
+      sales_id,
       transaction_date: transDT.dateOnly,
       performance_date: perfDT?.dateOnly || null,
       show_time,
-      atp: sold_tickets > 0 ? (sold_gross_value / sold_tickets) : 0,
-      transaction_dow: transDT.dayOfWeek
+      atp: sold_tickets > 0 ? sold_gross_value / sold_tickets : 0,
+      transaction_dow: transDT.dayOfWeek,
     });
   }
 

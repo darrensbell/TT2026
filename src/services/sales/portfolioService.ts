@@ -1,7 +1,10 @@
-
-import { 
-  getEventSummaries, getRecentSales, getSalesTrends, 
-  getSalesByChannel, getPriceBandMetrics, getDailySalesStats 
+import {
+  getEventSummaries,
+  getRecentSales,
+  getSalesTrends,
+  getSalesByChannel,
+  getPriceBandMetrics,
+  getDailySalesStats,
 } from './getDashboardMetrics';
 import { calculateChange } from '../../pages/dashboard/utils/dashboardHelpers';
 
@@ -15,13 +18,16 @@ export const fetchPortfolioContext = async (startDate?: string) => {
     getEventSummaries(),
     getSalesByChannel(startDate),
     getPriceBandMetrics(startDate),
-    getDailySalesStats()
+    getDailySalesStats(),
   ]);
 
   // ITEM 9: Optimized Velocity Logic (Simulated RPC behavior)
   const latestDate = daily[0]?.transaction_date;
-  const todaySales = daily.find(d => d.transaction_date === latestDate)?.daily_tickets || 0;
-  const thirtyDaySum = daily.slice(0, 30).reduce((acc, d) => acc + Number(d.daily_tickets), 0);
+  const todaySales =
+    daily.find((d) => d.transaction_date === latestDate)?.daily_tickets || 0;
+  const thirtyDaySum = daily
+    .slice(0, 30)
+    .reduce((acc, d) => acc + Number(d.daily_tickets), 0);
   const avgVelocity = thirtyDaySum / 30;
 
   return {
@@ -31,7 +37,10 @@ export const fetchPortfolioContext = async (startDate?: string) => {
     velocity: {
       today: Number(todaySales),
       avg: Math.round(avgVelocity),
-      pct: avgVelocity > 0 ? Math.round((Number(todaySales) / avgVelocity) * 100) : 0
-    }
+      pct:
+        avgVelocity > 0
+          ? Math.round((Number(todaySales) / avgVelocity) * 100)
+          : 0,
+    },
   };
 };

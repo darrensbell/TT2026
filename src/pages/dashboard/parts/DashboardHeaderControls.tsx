@@ -7,22 +7,24 @@ interface ControlsProps {
   onToggleArchived: () => void;
 }
 
-export const DashboardCenterControls: React.FC<ControlsProps> = ({ 
+export const DashboardCenterControls: React.FC<ControlsProps> = ({
   includeArchived,
-  onToggleArchived
+  onToggleArchived,
 }) => {
   return (
     <div className="flex items-center gap-3">
       <button
         onClick={onToggleArchived}
         className={`flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest rounded-xl border transition-all ${
-           includeArchived 
-             ? 'bg-amber-500/10 border-amber-500/20 text-amber-400' 
-             : 'bg-slate-800/50 border-white/5 text-slate-400 hover:text-white'
+          includeArchived
+            ? 'bg-amber-500/10 border-amber-500/20 text-amber-400'
+            : 'bg-slate-800/50 border-white/5 text-slate-400 hover:text-white'
         }`}
       >
-         <Archive className="w-3.5 h-3.5" />
-         <span>{includeArchived ? 'Viewing All History' : 'Active Portfolio Only'}</span>
+        <Archive className="w-3.5 h-3.5" />
+        <span>
+          {includeArchived ? 'Viewing All History' : 'Active Portfolio Only'}
+        </span>
       </button>
     </div>
   );
@@ -35,24 +37,29 @@ interface ActionsProps {
   alerts?: any;
 }
 
-export const DashboardRightActions: React.FC<ActionsProps> = ({ onPrint, onEditLayout, isEditingLayout, alerts }) => {
+export const DashboardRightActions: React.FC<ActionsProps> = ({
+  onPrint,
+  onEditLayout,
+  isEditingLayout,
+  alerts,
+}) => {
   return (
     <div className="flex items-center gap-3">
       {alerts && (
-         <SmartAlerts 
-            ghosts={alerts.ghosts || []} 
-            zeroSales={alerts.zeroSales || []}
-            redFlags={alerts.redFlags || []}
-         />
+        <SmartAlerts
+          ghosts={alerts.ghosts || []}
+          zeroSales={alerts.zeroSales || []}
+          redFlags={alerts.redFlags || []}
+        />
       )}
 
       <button
         type="button"
         onClick={onEditLayout}
         className={`p-2.5 rounded-xl transition-all border ${
-          isEditingLayout 
-            ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-900/40' 
-            : 'bg-slate-800/50 text-slate-400 border-white/5 hover:text-white' 
+          isEditingLayout
+            ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-900/40'
+            : 'bg-slate-800/50 text-slate-400 border-white/5 hover:text-white'
         }`}
         title="Customize Layout"
       >

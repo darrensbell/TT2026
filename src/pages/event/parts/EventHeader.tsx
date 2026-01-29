@@ -3,8 +3,8 @@ import { Printer, FileBarChart, Loader2 } from 'lucide-react';
 import Header from '../../../components/Layout/Header';
 
 interface Props {
-  eventName: string; 
-  venueName: string; 
+  eventName: string;
+  venueName: string;
   loadingPdf: boolean;
   onPrint: () => void;
   onOpenExport: () => void;
@@ -12,15 +12,14 @@ interface Props {
   lastPerfDate?: string | null;
 }
 
-const EventHeader: React.FC<Props> = ({ 
-  loadingPdf, 
-  onPrint, 
-  onOpenExport
+const EventHeader: React.FC<Props> = ({
+  loadingPdf,
+  onPrint,
+  onOpenExport,
 }) => {
-  
   const rightActions = (
     <div className="flex items-center gap-3">
-       <button
+      <button
         type="button"
         onClick={onOpenExport}
         disabled={loadingPdf}
@@ -35,7 +34,7 @@ const EventHeader: React.FC<Props> = ({
         <span className="hidden md:inline">PDF Suite</span>
       </button>
 
-       <button
+      <button
         type="button"
         onClick={onPrint}
         className="no-print flex items-center justify-center w-9 h-9 text-slate-400 bg-slate-800/50 border border-white/10 rounded-xl hover:bg-slate-800 hover:text-white transition-colors shadow-sm cursor-pointer active:scale-95"

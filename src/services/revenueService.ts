@@ -15,7 +15,9 @@ export const revenueService = {
     return data as EventSummary[];
   },
 
-  getGlobalDailyStats: async (startDate?: string): Promise<SubtotalByDateEvent[]> => {
+  getGlobalDailyStats: async (
+    startDate?: string
+  ): Promise<SubtotalByDateEvent[]> => {
     let query = supabase
       .from('view_daily_sales_stats')
       .select('*')
@@ -28,5 +30,5 @@ export const revenueService = {
     const { data, error } = await query;
     if (error) throw error;
     return data as SubtotalByDateEvent[];
-  }
+  },
 };

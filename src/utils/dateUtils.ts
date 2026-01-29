@@ -1,4 +1,3 @@
-
 // [15] Centralized Date Formatting
 // Uses Intl.DateTimeFormat with caching for performance
 
@@ -15,7 +14,11 @@ const getFormatter = (options: Intl.DateTimeFormatOptions = {}) => {
 export const formatDate = (date: string | Date | null): string => {
   if (!date) return '-';
   const d = typeof date === 'string' ? new Date(date) : date;
-  return getFormatter({ day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+  return getFormatter({
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(d);
 };
 
 export const formatShortDate = (date: string | Date | null): string => {
@@ -27,13 +30,22 @@ export const formatShortDate = (date: string | Date | null): string => {
 export const formatDayDate = (date: string | Date | null): string => {
   if (!date) return '-';
   const d = typeof date === 'string' ? new Date(date) : date;
-  return getFormatter({ weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+  return getFormatter({
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(d);
 };
 
 export const formatDateTime = (date: string | Date | null): string => {
   if (!date) return '-';
   const d = typeof date === 'string' ? new Date(date) : date;
-  return getFormatter({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
+  return getFormatter({
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(d);
 };
 
 // FIX-014: Relative Dates
@@ -47,10 +59,10 @@ export const formatRelativeDate = (date: string | Date | null): string => {
   if (diffDays === 0) return 'Today';
   if (diffDays === -1) return 'Yesterday';
   if (diffDays === 1) return 'Tomorrow';
-  
+
   if (diffDays > -7 && diffDays < 7) {
-     // Return weekday (e.g. "Friday")
-     return new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(d);
+    // Return weekday (e.g. "Friday")
+    return new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(d);
   }
 
   return formatShortDate(d);
@@ -60,18 +72,22 @@ export const formatRelativeDate = (date: string | Date | null): string => {
 export const formatVerboseDate = (date: string | Date | null): string => {
   if (!date) return 'Unknown Date';
   const d = typeof date === 'string' ? new Date(date) : date;
-  
+
   const weekday = d.toLocaleDateString('en-GB', { weekday: 'long' });
   const day = d.getDate();
   const month = d.toLocaleDateString('en-GB', { month: 'long' });
-  
+
   const suffix = (day: number) => {
     if (day > 3 && day < 21) return 'th';
     switch (day % 10) {
-      case 1:  return "st";
-      case 2:  return "nd";
-      case 3:  return "rd";
-      default: return "th";
+      case 1:
+        return 'st';
+      case 2:
+        return 'nd';
+      case 3:
+        return 'rd';
+      default:
+        return 'th';
     }
   };
 

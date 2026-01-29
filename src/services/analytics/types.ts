@@ -1,16 +1,15 @@
-
-import { 
-  ViewChannelSummary, 
-  ViewHourlySales, 
-  ViewPriceBandSummary, 
+import {
+  ViewChannelSummary,
+  ViewHourlySales,
+  ViewPriceBandSummary,
   ViewLeadTimeStats,
   ViewDayOfWeekStats,
   ViewShowTimeStats,
   ViewBasketSizeStats,
   ViewDailySalesStats,
   ViewEventCapacityStats,
-  ViewLifecyclePerformance
-} from "../../types";
+  ViewLifecyclePerformance,
+} from '../../types';
 
 export interface ReportPayload {
   code: string;
@@ -25,7 +24,7 @@ export interface ReportPayload {
 export interface AnalyticsData {
   // Removed raw sales to enforce efficient view usage
   summaries: any[];
-  
+
   // New Optimized Views
   priceBands: ViewPriceBandSummary[];
   channels: ViewChannelSummary[];

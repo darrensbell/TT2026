@@ -10,5 +10,5 @@ export const DEFAULT_LAYOUT: WidgetConfig[] = [
   { id: 'chart_day_of_week', visible: false },
   { id: 'chart_lead_time', visible: false },
   { id: 'table_transactions', visible: false },
-  { id: 'table_recent_performance', visible: false }
+  { id: 'table_recent_performance', visible: false },
 ];

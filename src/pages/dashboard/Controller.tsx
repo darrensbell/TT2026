@@ -8,48 +8,61 @@ import { DashboardData } from '../../types';
 
 const DashboardController: React.FC = () => {
   const {
-    data, state, error, 
-    timeRange, setTimeRange,
-    includeArchived, setIncludeArchived,
+    data,
+    state,
+    error,
+    timeRange,
+    setTimeRange,
+    includeArchived,
+    setIncludeArchived,
     handleRefresh,
-    loadData, ghostShows, showOnboarding, setShowOnboarding, setGhostShows
+    loadData,
+    ghostShows,
+    showOnboarding,
+    setShowOnboarding,
+    setGhostShows,
   } = useDashboardData();
 
   const handleOnboardingComplete = () => {
     setShowOnboarding(false);
     setGhostShows([]);
-    handleRefresh(); 
+    handleRefresh();
   };
 
-  const handlePin = useCallback(async (eventName: string, currentStatus: boolean) => {
-    try {
-      await toggleEventFavorite(eventName, !currentStatus);
-      requestCache.clear();
-      loadData(true); 
-    } catch (e) { console.error(e); }
-  }, [loadData]);
+  const handlePin = useCallback(
+    async (eventName: string, currentStatus: boolean) => {
+      try {
+        await toggleEventFavorite(eventName, !currentStatus);
+        requestCache.clear();
+        loadData(true);
+      } catch (e) {
+        console.error(e);
+      }
+    },
+    [loadData]
+  );
 
   return (
     <>
-      <DashboardView 
-        data={data as any} 
-        state={state} 
-        error={error} 
+      <DashboardView
+        data={data as any}
+        state={state}
+        error={error}
         timeRange={timeRange}
         onTimeRangeChange={setTimeRange}
         includeArchived={includeArchived}
         onToggleArchived={() => setIncludeArchived(!includeArchived)}
-        onRetry={() => loadData(false)} 
+        onRetry={() => loadData(false)}
         onRefresh={handleRefresh}
         ghostShows={ghostShows}
         onFixGhosts={() => setShowOnboarding(true)}
       />
-      
-      <ShowOnboardingModal 
-         isOpen={showOnboarding}
-         onClose={() => setShowOnboarding(false)}
-         missingItems={ghostShows}
-         onComplete={handleOnboardingComplete}
+
+      <ShowOnboardingModal
+        isOpen={showOnboarding}
+        onClose={() => setShowOnboarding(false)}
+        missingItems={ghostShows}
+        onComplete={handleOnboardingComplete}
       />
     </>
   );

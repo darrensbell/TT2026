@@ -1,4 +1,3 @@
-
 import { supabase } from '../../supabaseClient/client';
 import { ShowDefinition } from '../../types';
 
@@ -16,7 +15,7 @@ export const getAllShows = async (): Promise<ShowDefinition[]> => {
     .select('event_name, last_performance_date');
 
   if (datesError) {
-    console.warn("Could not fetch closing dates", datesError);
+    console.warn('Could not fetch closing dates', datesError);
     return shows as ShowDefinition[];
   }
 
@@ -30,11 +29,13 @@ export const getAllShows = async (): Promise<ShowDefinition[]> => {
 
   return shows.map((s: any) => ({
     ...s,
-    last_performance_date: dateMap.get(s.event_name)
+    last_performance_date: dateMap.get(s.event_name),
   })) as ShowDefinition[];
 };
 
-export const getShowsByEvent = async (eventName: string): Promise<ShowDefinition[]> => {
+export const getShowsByEvent = async (
+  eventName: string
+): Promise<ShowDefinition[]> => {
   const { data, error } = await supabase
     .from('shows')
     .select('*')

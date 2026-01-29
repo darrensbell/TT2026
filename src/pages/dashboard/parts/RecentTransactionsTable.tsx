@@ -1,4 +1,3 @@
-
 import React, { useRef, useState, useEffect } from 'react';
 import * as RRD from 'react-router-dom';
 import { Last7DaysSales } from '../../../types';
@@ -23,12 +22,12 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
   }, []);
 
   const ROW_HEIGHT = 36; // High density row height
-  
+
   const { totalHeight, visibleItems, onScroll } = useVirtual({
     itemsCount: data.length,
     itemHeight: ROW_HEIGHT,
     containerHeight,
-    overscan: 5
+    overscan: 5,
   });
 
   return (
@@ -36,14 +35,14 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
       {/* Header */}
       <div className="px-4 py-3 border-b border-slate-800 bg-[#1A2033] flex justify-between items-center flex-none z-20">
         <h3 className="font-bold text-slate-200 text-xs uppercase tracking-wider flex items-center gap-2">
-           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-           Live Feed
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Live Feed
         </h3>
         <span className="text-[10px] font-mono text-slate-500 bg-slate-900 px-2 py-0.5 rounded border border-white/5">
           {data.length} RECENT
         </span>
       </div>
-      
+
       {/* Column Headers */}
       <div className="flex-none bg-slate-900/90 border-b border-slate-800 text-[9px] font-bold text-slate-500 uppercase tracking-wider grid grid-cols-12 px-4 py-2 font-mono">
         <div className="col-span-5">Event</div>
@@ -53,9 +52,9 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
       </div>
 
       {/* Virtualized Body */}
-      <div 
+      <div
         ref={containerRef}
-        className="overflow-y-auto flex-1 relative bg-[#0B0F19]" 
+        className="overflow-y-auto flex-1 relative bg-[#0B0F19]"
         onScroll={onScroll}
       >
         <div style={{ height: `${totalHeight}px`, position: 'relative' }}>
@@ -74,10 +73,19 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
                     <Link to={`/event/${encodeURIComponent(item.event_name)}`}>
                       {item.event_name}
                     </Link>
-                  ) : 'Unknown'}
+                  ) : (
+                    'Unknown'
+                  )}
                 </div>
                 <div className="col-span-3 text-right pr-2 text-slate-600 text-[10px]">
-                  {item.transaction_completed_date_time ? new Date(item.transaction_completed_date_time).toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}) : '-'}
+                  {item.transaction_completed_date_time
+                    ? new Date(
+                        item.transaction_completed_date_time
+                      ).toLocaleTimeString(undefined, {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : '-'}
                 </div>
                 <div className="col-span-2 text-right text-slate-500">
                   {item.sold_tickets}
@@ -88,7 +96,7 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
               </div>
             );
           })}
-          
+
           {data.length === 0 && (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600">
               <p className="text-xs font-mono">-- No transactions --</p>

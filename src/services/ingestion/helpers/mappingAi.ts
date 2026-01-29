@@ -1,13 +1,15 @@
 // I have read the Governance File
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI, Type } from '@google/genai';
 import { REQUIRED_HEADERS } from './rowProcessor';
 
-export const suggestMappings = async (csvHeaders: string[]): Promise<Record<string, string>> => {
+export const suggestMappings = async (
+  csvHeaders: string[]
+): Promise<Record<string, string>> => {
   const apiKey = (window as any).process?.env?.API_KEY;
   if (!apiKey) return {};
 
   const ai = new GoogleGenAI({ apiKey });
-  
+
   const prompt = `
     TASK: Map CSV headers to internal system fields for a theatre ticketing database.
     
@@ -33,15 +35,15 @@ export const suggestMappings = async (csvHeaders: string[]): Promise<Record<stri
         responseSchema: {
           type: Type.OBJECT,
           properties: Object.fromEntries(
-            REQUIRED_HEADERS.map(h => [h, { type: Type.STRING }])
-          )
-        }
-      }
+            REQUIRED_HEADERS.map((h) => [h, { type: Type.STRING }])
+          ),
+        },
+      },
     });
 
     return JSON.parse(response.text?.trim() || '{}');
   } catch (err) {
-    console.error("AI Mapping Suggestion Failed:", err);
+    console.error('AI Mapping Suggestion Failed:', err);
     return {};
   }
 };

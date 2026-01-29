@@ -1,4 +1,3 @@
-
 import { supabase } from '../../supabaseClient/client';
 import { ShowDefinition } from '../../types';
 
@@ -26,7 +25,7 @@ const getArchivedEventNames = async (): Promise<string[]> => {
     .eq('is_archived', true);
 
   if (error) throw error;
-  
+
   // Deduplicate names (e.g. Matinee vs Evening rows)
   return Array.from(new Set(data.map((d: any) => d.event_name)));
 };
@@ -34,7 +33,7 @@ const getArchivedEventNames = async (): Promise<string[]> => {
 export const getVaultStats = async (): Promise<VaultStats[]> => {
   try {
     const eventNames = await getArchivedEventNames();
-    
+
     if (eventNames.length === 0) return [];
 
     // Query trusted subtotal view directly for these events
@@ -44,7 +43,7 @@ export const getVaultStats = async (): Promise<VaultStats[]> => {
       .in('event_name', eventNames);
 
     if (error) {
-      console.warn("Error fetching vault stats:", error);
+      console.warn('Error fetching vault stats:', error);
       return [];
     }
 
@@ -58,11 +57,11 @@ export const getVaultStats = async (): Promise<VaultStats[]> => {
         day_name: d.toLocaleString('en-GB', { weekday: 'short' }),
         day_num: d.getDay(),
         total_revenue: Number(row.total_gross_value || 0),
-        total_tickets: Number(row.total_tickets_sold || 0)
+        total_tickets: Number(row.total_tickets_sold || 0),
       };
     });
   } catch (e) {
-    console.error("Vault stats failure", e);
+    console.error('Vault stats failure', e);
     return [];
   }
 };
@@ -70,13 +69,13 @@ export const getVaultStats = async (): Promise<VaultStats[]> => {
 export const getVaultKPIs = async (): Promise<VaultKPIs | null> => {
   try {
     const eventNames = await getArchivedEventNames();
-    
+
     if (eventNames.length === 0) {
       return {
         archived_count: 0,
         lifetime_gross: 0,
         lifetime_tickets: 0,
-        lifetime_atp: 0
+        lifetime_atp: 0,
       };
     }
 
@@ -87,21 +86,27 @@ export const getVaultKPIs = async (): Promise<VaultKPIs | null> => {
       .in('event_name', eventNames);
 
     if (error) {
-      console.warn("Error fetching vault KPIs:", error);
+      console.warn('Error fetching vault KPIs:', error);
       return null;
     }
 
-    const gross = data.reduce((acc: number, r: any) => acc + Number(r.total_gross_value || 0), 0);
-    const tickets = data.reduce((acc: number, r: any) => acc + Number(r.total_tickets_sold || 0), 0);
+    const gross = data.reduce(
+      (acc: number, r: any) => acc + Number(r.total_gross_value || 0),
+      0
+    );
+    const tickets = data.reduce(
+      (acc: number, r: any) => acc + Number(r.total_tickets_sold || 0),
+      0
+    );
 
     return {
       archived_count: eventNames.length,
       lifetime_gross: gross,
       lifetime_tickets: tickets,
-      lifetime_atp: tickets > 0 ? gross / tickets : 0
+      lifetime_atp: tickets > 0 ? gross / tickets : 0,
     };
   } catch (e) {
-    console.error("Vault KPI failure", e);
+    console.error('Vault KPI failure', e);
     return null;
   }
 };

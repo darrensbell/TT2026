@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react';
 import { CortexEngine } from '../../../../ai/cortex/engine';
 import { generateCortexReport } from '../../../../ai/cortex/analyst';
@@ -9,11 +8,11 @@ export const useCortexLogic = () => {
   const [statusMsg, setStatusMsg] = useState('');
   const [processedCount, setProcessedCount] = useState(0);
   const [results, setResults] = useState<LearningResult[]>([]);
-  
+
   // Persistence State
   const [savedPatterns, setSavedPatterns] = useState<CortexPattern[]>([]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  
+
   // Report State
   const [report, setReport] = useState<string | null>(null);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
@@ -23,17 +22,19 @@ export const useCortexLogic = () => {
     try {
       const patterns = await CortexEngine.getSavedPatterns();
       setSavedPatterns(patterns);
-      
+
       if (patterns.length > 0) {
-        const sorted = [...patterns].sort((a,b) => 
-          new Date(b.last_updated || 0).getTime() - new Date(a.last_updated || 0).getTime()
+        const sorted = [...patterns].sort(
+          (a, b) =>
+            new Date(b.last_updated || 0).getTime() -
+            new Date(a.last_updated || 0).getTime()
         );
         if (sorted[0].last_updated) {
-           setLastUpdated(new Date(sorted[0].last_updated));
+          setLastUpdated(new Date(sorted[0].last_updated));
         }
       }
-    } catch (e) { 
-      console.error("Failed to load memory:", e); 
+    } catch (e) {
+      console.error('Failed to load memory:', e);
     }
   }, []);
 
@@ -45,14 +46,17 @@ export const useCortexLogic = () => {
     setIsRunning(true);
     setProcessedCount(0);
     setResults([]);
-    setReport(null); 
+    setReport(null);
     setStatusMsg('Initializing Deep Scan...');
-    
+
     try {
-      const res = await CortexEngine.runLearningCycle(undefined, (msg, count) => {
-         setStatusMsg(msg);
-         if (count !== undefined) setProcessedCount(count);
-      });
+      const res = await CortexEngine.runLearningCycle(
+        undefined,
+        (msg, count) => {
+          setStatusMsg(msg);
+          if (count !== undefined) setProcessedCount(count);
+        }
+      );
       setResults(res);
       await loadMemory();
     } catch (e: any) {
@@ -87,6 +91,6 @@ export const useCortexLogic = () => {
     report,
     isGeneratingReport,
     handleRunLearning,
-    handleGenerateReport
+    handleGenerateReport,
   };
 };

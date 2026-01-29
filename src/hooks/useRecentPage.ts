@@ -23,21 +23,24 @@ export const useRecentPage = () => {
 
   useEffect(() => {
     // Update on navigation
-    if (location.pathname === '/' || location.pathname.includes('login')) return;
+    if (location.pathname === '/' || location.pathname.includes('login'))
+      return;
 
-    const label = decodeURIComponent(location.pathname.split('/').pop() || 'Dashboard')
-                    .replace(/-/g, ' ')
-                    .replace(/\b\w/g, l => l.toUpperCase());
+    const label = decodeURIComponent(
+      location.pathname.split('/').pop() || 'Dashboard'
+    )
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, (l) => l.toUpperCase());
 
     const newPage: RecentPage = {
       path: location.pathname,
       label: label.length > 15 ? label.substring(0, 12) + '...' : label,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     };
 
-    setRecents(prev => {
+    setRecents((prev) => {
       // Remove duplicates of current page
-      const filtered = prev.filter(p => p.path !== newPage.path);
+      const filtered = prev.filter((p) => p.path !== newPage.path);
       // Add to front, take top 3
       const updated = [newPage, ...filtered].slice(0, 3);
       localStorage.setItem('recent_pages', JSON.stringify(updated));

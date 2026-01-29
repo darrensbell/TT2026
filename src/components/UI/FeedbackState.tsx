@@ -13,8 +13,10 @@ const FeedbackState: React.FC<Props> = ({ type, message, onRetry }) => {
     return (
       <div className="absolute top-0 left-0 right-0 z-50">
         <div className="h-0.5 bg-indigo-500/20 w-full overflow-hidden">
-          <div className="h-full bg-indigo-500 animate-[loading_1.5s_infinite_linear] shadow-[0_0_8px_rgba(99,102,241,0.8)]" 
-               style={{ width: '30%', transformOrigin: 'left' }} />
+          <div
+            className="h-full bg-indigo-500 animate-[loading_1.5s_infinite_linear] shadow-[0_0_8px_rgba(99,102,241,0.8)]"
+            style={{ width: '30%', transformOrigin: 'left' }}
+          />
         </div>
         <style>{`
           @keyframes loading {
@@ -33,10 +35,12 @@ const FeedbackState: React.FC<Props> = ({ type, message, onRetry }) => {
           <AlertCircle className="w-6 h-6 text-rose-500" />
         </div>
         <h2 className="text-xl font-bold text-white mb-2">Sync Interrupted</h2>
-        <p className="text-slate-400 mb-6 text-sm">{message || "The data stream was interrupted."}</p>
+        <p className="text-slate-400 mb-6 text-sm">
+          {message || 'The data stream was interrupted.'}
+        </p>
         {onRetry && (
-          <button 
-            onClick={onRetry} 
+          <button
+            onClick={onRetry}
             className="flex items-center gap-2 mx-auto px-6 py-2.5 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-500 transition-all shadow-lg"
           >
             <RefreshCw className="w-4 h-4" />

@@ -1,4 +1,3 @@
-
 import { supabase } from '../../supabaseClient/client';
 import { ShowDefinition } from '../../types';
 
@@ -15,7 +14,7 @@ export const saveShow = async (show: Partial<ShowDefinition>) => {
     production_cost: show.production_cost, // [13]
     is_favorite: show.is_favorite,
     is_archived: show.is_archived,
-    on_sale_date: show.on_sale_date
+    on_sale_date: show.on_sale_date,
   };
 
   // DECISION: UPDATE or INSERT?
@@ -44,15 +43,14 @@ export const saveShow = async (show: Partial<ShowDefinition>) => {
 };
 
 export const deleteShow = async (showId: string) => {
-  const { error } = await supabase
-    .from('shows')
-    .delete()
-    .eq('show_id', showId);
+  const { error } = await supabase.from('shows').delete().eq('show_id', showId);
 
   if (error) throw error;
 };
 
-export const getEarliestSaleDate = async (eventName: string): Promise<string | null> => {
+export const getEarliestSaleDate = async (
+  eventName: string
+): Promise<string | null> => {
   try {
     const { data, error } = await supabase
       .from('sales')
@@ -63,10 +61,10 @@ export const getEarliestSaleDate = async (eventName: string): Promise<string | n
       .maybeSingle();
 
     if (error) {
-      console.warn("Error fetching earliest sale:", error);
+      console.warn('Error fetching earliest sale:', error);
       return null;
     }
-    
+
     return data?.transaction_date || null;
   } catch (e) {
     console.error(e);

@@ -6,7 +6,10 @@ import { useForecasting } from './hooks/useForecasting';
 import { ForecastingControls } from './components/ForecastingControls';
 import MetadataPanel from './components/MetadataPanel';
 import AiReasoningPanel from './components/AiReasoningPanel';
-import { ForecastingEmptyState, ForecastingLoadingState } from './components/ForecastingStates';
+import {
+  ForecastingEmptyState,
+  ForecastingLoadingState,
+} from './components/ForecastingStates';
 
 const { useParams, useNavigate, useLocation } = RRD as any;
 
@@ -14,7 +17,7 @@ const ForecastingDashboard: React.FC = () => {
   const { eventName } = useParams() as { eventName: string };
   const location = useLocation();
   const navigate = useNavigate();
-  
+
   // Detect if we are embedded in an event page or a standalone page
   const isEmbedded = location.pathname.includes('/event/');
 
@@ -34,15 +37,16 @@ const ForecastingDashboard: React.FC = () => {
     refreshSimulations,
     scenarioFactor,
     setScenarioFactor,
-    maxRevenue
+    maxRevenue,
   } = useForecasting(eventName);
 
   useEffect(() => {
     if (eventName) runForecast();
-  }, [eventName, scenarioFactor]); 
+  }, [eventName, scenarioFactor]);
 
   const handleEventChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-     if (e.target.value) navigate(`/ai-forecasting/${encodeURIComponent(e.target.value)}`);
+    if (e.target.value)
+      navigate(`/ai-forecasting/${encodeURIComponent(e.target.value)}`);
   };
 
   const handleMetadataSave = (newMeta: any) => {
@@ -53,7 +57,7 @@ const ForecastingDashboard: React.FC = () => {
 
   const content = (
     <div className="space-y-6 animate-in fade-in duration-500">
-      <ForecastingControls 
+      <ForecastingControls
         eventName={eventName}
         allEventNames={allEventNames}
         isLoadingShows={isLoadingShows}
@@ -70,17 +74,19 @@ const ForecastingDashboard: React.FC = () => {
       />
 
       {showMetadataForm && (
-        <MetadataPanel 
+        <MetadataPanel
           eventName={eventName}
           currentMeta={metadata}
           onSave={handleMetadataSave}
         />
       )}
 
-      {loading ? <ForecastingLoadingState /> : (
+      {loading ? (
+        <ForecastingLoadingState />
+      ) : (
         <>
-          <ForecastingChart 
-            data={forecastData} 
+          <ForecastingChart
+            data={forecastData}
             openingDate={forecastDates.opening}
             onRefreshSimulations={refreshSimulations}
             maxRevenue={maxRevenue}
@@ -91,15 +97,20 @@ const ForecastingDashboard: React.FC = () => {
     </div>
   );
 
-  if (isEmbedded) return <div className="p-8">{eventName ? content : <ForecastingEmptyState />}</div>;
+  if (isEmbedded)
+    return (
+      <div className="p-8">
+        {eventName ? content : <ForecastingEmptyState />}
+      </div>
+    );
 
   return (
     <div className="h-full flex flex-col bg-transparent font-sans">
       <Header />
       <main className="flex-1 overflow-y-auto p-8">
-         <div className="max-w-[1600px] mx-auto">
-            {!eventName ? <ForecastingEmptyState /> : content}
-         </div>
+        <div className="max-w-[1600px] mx-auto">
+          {!eventName ? <ForecastingEmptyState /> : content}
+        </div>
       </main>
     </div>
   );

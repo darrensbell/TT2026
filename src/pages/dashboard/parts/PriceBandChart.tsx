@@ -1,6 +1,12 @@
-
 import React from 'react';
-import { PieChart, Pie, Tooltip, ResponsiveContainer, Cell, Legend } from 'recharts';
+import {
+  PieChart,
+  Pie,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+  Legend,
+} from 'recharts';
 import { PriceBandMetric } from '../../../types';
 import ChartCard from '../../../components/Cards/ChartCard';
 import { THEME_COLORS, getColorForString } from '../../../utils/theme';
@@ -12,11 +18,11 @@ interface Props {
 
 const PriceBandChart: React.FC<Props> = ({ data }) => {
   // Sort data for clean sunburst
-  const sorted = [...data].sort((a,b) => b.revenue - a.revenue).slice(0, 10);
+  const sorted = [...data].sort((a, b) => b.revenue - a.revenue).slice(0, 10);
 
   return (
-    <ChartCard 
-      title="Price Band Efficiency" 
+    <ChartCard
+      title="Price Band Efficiency"
       subtitle="Inner: Revenue £ • Outer: Volume (Qty)"
       hoverEffect
     >
@@ -35,10 +41,13 @@ const PriceBandChart: React.FC<Props> = ({ data }) => {
             strokeWidth={2}
           >
             {sorted.map((entry, index) => (
-              <Cell key={`cell-rev-${index}`} fill={getColorForString(entry.name)} />
+              <Cell
+                key={`cell-rev-${index}`}
+                fill={getColorForString(entry.name)}
+              />
             ))}
           </Pie>
-          
+
           {/* Outer Ring: Tickets */}
           <Pie
             data={sorted as any[]}
@@ -50,25 +59,37 @@ const PriceBandChart: React.FC<Props> = ({ data }) => {
             fill="#82ca9d"
             stroke={THEME_COLORS.bg}
             strokeWidth={1}
-            label={({ cx, cy, midAngle, innerRadius, outerRadius, value, index }) => {
-               // Only label big slices
-               const percent = value / sorted.reduce((a,b) => a + b.tickets, 0);
-               if (percent < 0.1) return null;
-               return sorted[index].name.substring(0, 5);
+            label={({
+              cx,
+              cy,
+              midAngle,
+              innerRadius,
+              outerRadius,
+              value,
+              index,
+            }) => {
+              // Only label big slices
+              const percent = value / sorted.reduce((a, b) => a + b.tickets, 0);
+              if (percent < 0.1) return null;
+              return sorted[index].name.substring(0, 5);
             }}
             labelLine={false}
           >
             {sorted.map((entry, index) => (
-              <Cell key={`cell-tix-${index}`} fill={getColorForString(entry.name)} fillOpacity={0.6} />
+              <Cell
+                key={`cell-tix-${index}`}
+                fill={getColorForString(entry.name)}
+                fillOpacity={0.6}
+              />
             ))}
           </Pie>
 
           <Tooltip content={<CustomChartTooltip type="currency" />} />
-          <Legend 
-             layout="vertical" 
-             verticalAlign="middle" 
-             align="right"
-             wrapperStyle={{ fontSize: '10px', color: '#94a3b8' }}
+          <Legend
+            layout="vertical"
+            verticalAlign="middle"
+            align="right"
+            wrapperStyle={{ fontSize: '10px', color: '#94a3b8' }}
           />
         </PieChart>
       </ResponsiveContainer>

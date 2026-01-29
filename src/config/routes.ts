@@ -1,9 +1,9 @@
-import { 
-  LayoutDashboard, 
-  Layers, 
-  BrainCircuit, 
+import {
+  LayoutDashboard,
+  Layers,
+  BrainCircuit,
   Archive,
-  LineChart
+  LineChart,
 } from 'lucide-react';
 
 export const APP_ROUTES = [
@@ -12,28 +12,28 @@ export const APP_ROUTES = [
     path: '/dashboard',
     label: 'Pulse Dashboard',
     icon: LayoutDashboard,
-    category: 'Portfolio'
+    category: 'Portfolio',
   },
   {
     id: 'inventory',
     path: '/inventory',
     label: 'Production Registry',
     icon: Layers,
-    category: 'Portfolio'
+    category: 'Portfolio',
   },
   {
     id: 'intelligence',
     path: '/intelligence',
     label: 'AI Intelligence',
     icon: BrainCircuit,
-    category: 'Analysis'
+    category: 'Analysis',
   },
   {
     id: 'vault',
     path: '/vault',
     label: 'Historical Vault',
     icon: Archive,
-    category: 'Analysis'
+    category: 'Analysis',
   },
   {
     id: 'forecasting',
@@ -41,6 +41,6 @@ export const APP_ROUTES = [
     label: 'Predictive Modeler',
     icon: LineChart,
     category: 'Analysis',
-    hiddenInSidebar: true
-  }
+    hiddenInSidebar: true,
+  },
 ];

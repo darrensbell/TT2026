@@ -9,9 +9,9 @@ export interface SystemStatus {
 
 export const getSystemStatus = async (): Promise<SystemStatus> => {
   const start = performance.now();
-  
+
   try {
-    // We use { count: 'exact', head: true } to get the number of rows 
+    // We use { count: 'exact', head: true } to get the number of rows
     // without fetching the actual data, which is very fast and efficient.
     const { count, error } = await supabase
       .from('sales')
@@ -25,15 +25,15 @@ export const getSystemStatus = async (): Promise<SystemStatus> => {
       isConnected: true,
       recordCount: count || 0,
       latencyMs: Math.round(end - start),
-      lastChecked: new Date()
+      lastChecked: new Date(),
     };
   } catch (error) {
-    console.error("System status check failed:", error);
+    console.error('System status check failed:', error);
     return {
       isConnected: false,
       recordCount: 0,
       latencyMs: 0,
-      lastChecked: new Date()
+      lastChecked: new Date(),
     };
   }
 };

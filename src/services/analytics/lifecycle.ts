@@ -1,4 +1,3 @@
-
 import { supabase } from '../../supabaseClient/client';
 import { DateSalesMetric } from '../../ai/forecasting/types';
 import { ViewLifecyclePerformance } from '../../types';
@@ -19,7 +18,7 @@ const BUCKET_DEFS = [
   { label: 'Month 2 Late (45-60d)', min: 45, max: 60 },
   { label: 'Month 3 (60-90d)', min: 60, max: 90 },
   { label: 'Month 4 (90-120d)', min: 90, max: 120 },
-  { label: 'Long Tail (120d+)', min: 120, max: null }
+  { label: 'Long Tail (120d+)', min: 120, max: null },
 ];
 
 const calculateClientSide = (
@@ -27,20 +26,20 @@ const calculateClientSide = (
   dailySales: DateSalesMetric[]
 ): LifecycleBucket[] => {
   const onSale = new Date(onSaleDateStr);
-  onSale.setHours(0,0,0,0);
+  onSale.setHours(0, 0, 0, 0);
 
   // Initialize buckets
-  const buckets: LifecycleBucket[] = BUCKET_DEFS.map(def => ({
+  const buckets: LifecycleBucket[] = BUCKET_DEFS.map((def) => ({
     label: def.label,
     minDays: def.min,
     maxDays: def.max,
     revenue: 0,
-    tickets: 0
+    tickets: 0,
   }));
 
-  dailySales.forEach(day => {
+  dailySales.forEach((day) => {
     const saleDate = new Date(day.transaction_date);
-    saleDate.setHours(0,0,0,0);
+    saleDate.setHours(0, 0, 0, 0);
 
     // Calculate Day Index (0 = On Sale Day)
     const diffMs = saleDate.getTime() - onSale.getTime();
@@ -48,9 +47,9 @@ const calculateClientSide = (
 
     // Only count positive days (ignore pre-sales before official date for this curve)
     if (dayIndex >= 0) {
-      const bucket = buckets.find(b => 
-        dayIndex >= b.minDays && 
-        (b.maxDays === null || dayIndex < b.maxDays)
+      const bucket = buckets.find(
+        (b) =>
+          dayIndex >= b.minDays && (b.maxDays === null || dayIndex < b.maxDays)
       );
 
       if (bucket) {
@@ -77,21 +76,21 @@ export const getLifecycleMetrics = async (
 
     if (!error && data && data.length > 0) {
       const viewData = data as ViewLifecyclePerformance[];
-      
+
       // Map DB rows to our standardized Bucket structure
-      return BUCKET_DEFS.map(def => {
-        const row = viewData.find(r => r.lifecycle_phase === def.label);
+      return BUCKET_DEFS.map((def) => {
+        const row = viewData.find((r) => r.lifecycle_phase === def.label);
         return {
           label: def.label,
           minDays: def.min,
           maxDays: def.max,
           revenue: Number(row?.total_revenue || 0),
-          tickets: Number(row?.total_tickets || 0)
+          tickets: Number(row?.total_tickets || 0),
         };
       });
     }
   } catch (e) {
-    console.warn("View fetch failed, falling back to client-side calc", e);
+    console.warn('View fetch failed, falling back to client-side calc', e);
   }
 
   // 2. Fallback: Client-side calculation if View is empty

@@ -301,7 +301,7 @@ export interface DashboardData {
     globalOccupancy: number;
     occupancySold: number;
     occupancyCapacity: number;
-  }
+  };
 }
 
 export interface EventDetailData {

@@ -5,25 +5,27 @@ import { ShowDefinition } from '../../types';
  * Checks active shows against their last performance date.
  * Returns a list of shows that should be prompted for archiving.
  */
-export const getArchivableShows = async (shows: ShowDefinition[]): Promise<ShowDefinition[]> => {
+export const getArchivableShows = async (
+  shows: ShowDefinition[]
+): Promise<ShowDefinition[]> => {
   try {
     // 1. Get closing dates from our helper view
     const { data: closingDates, error } = await supabase
       .from('view_event_closing_dates')
       .select('*');
-    
+
     if (error || !closingDates) {
-      console.warn("Could not fetch view_event_closing_dates", error);
+      console.warn('Could not fetch view_event_closing_dates', error);
       return [];
     }
 
     const candidates: ShowDefinition[] = [];
     const now = new Date();
     // Reset time to start of day for accurate comparison
-    now.setHours(0,0,0,0);
+    now.setHours(0, 0, 0, 0);
 
     // Filter to only check active shows
-    const activeShows = shows.filter(s => !s.is_archived);
+    const activeShows = shows.filter((s) => !s.is_archived);
 
     // Group shows by event_name to avoid asking multiple times for same production
     // (We prompt based on the event_name, but store state on rows)
@@ -32,18 +34,19 @@ export const getArchivableShows = async (shows: ShowDefinition[]): Promise<ShowD
     for (const show of activeShows) {
       if (processedEvents.has(show.event_name)) continue;
 
-      const closingEntry = closingDates.find((c: any) => c.event_name === show.event_name);
-      
+      const closingEntry = closingDates.find(
+        (c: any) => c.event_name === show.event_name
+      );
+
       // If we have a closing date
       if (closingEntry && closingEntry.last_performance_date) {
         const lastPerf = new Date(closingEntry.last_performance_date);
-        
+
         // If the show has passed (yesterday or before)
         if (lastPerf < now) {
-          
           // Check if we should remind (Every 3 days)
           let shouldPrompt = false;
-          
+
           if (!show.last_archive_prompt) {
             shouldPrompt = true;
           } else {
@@ -64,7 +67,7 @@ export const getArchivableShows = async (shows: ShowDefinition[]): Promise<ShowD
     }
     return candidates;
   } catch (err) {
-    console.error("Archive check failed:", err);
+    console.error('Archive check failed:', err);
     return [];
   }
 };

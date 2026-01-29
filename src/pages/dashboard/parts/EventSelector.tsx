@@ -1,4 +1,3 @@
-
 import React from 'react';
 import * as RRD from 'react-router-dom';
 import { Search, ChevronDown } from 'lucide-react';
@@ -29,9 +28,15 @@ const EventSelector: React.FC<Props> = ({ events }) => {
         className="block w-full pl-9 pr-8 py-2 bg-slate-800/50 border border-white/5 text-xs font-bold text-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none cursor-pointer hover:bg-slate-800 transition-colors appearance-none shadow-sm"
         defaultValue=""
       >
-        <option value="" disabled className="bg-slate-900 text-slate-500">Jump to Event...</option>
+        <option value="" disabled className="bg-slate-900 text-slate-500">
+          Jump to Event...
+        </option>
         {events.map((evt, idx) => (
-          <option key={`${evt}-${idx}`} value={evt} className="bg-slate-900 text-slate-200">
+          <option
+            key={`${evt}-${idx}`}
+            value={evt}
+            className="bg-slate-900 text-slate-200"
+          >
             {evt}
           </option>
         ))}

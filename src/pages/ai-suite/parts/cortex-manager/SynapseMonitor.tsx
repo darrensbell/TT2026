@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Activity } from 'lucide-react';
 
@@ -21,18 +20,20 @@ const SynapseMonitor: React.FC<Props> = ({ isRunning, status, count }) => {
           <Activity className="w-4 h-4 animate-pulse" />
           Synapse Monitor Active
         </div>
-        <span className="text-xs text-slate-500 font-mono">{count.toLocaleString()} rows processed</span>
+        <span className="text-xs text-slate-500 font-mono">
+          {count.toLocaleString()} rows processed
+        </span>
       </div>
-      
+
       <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-2">
-         <div 
-            className="h-full bg-indigo-500 transition-all duration-300 ease-out" 
-            style={{ width: `${progressPct}%` }} 
-         ></div>
+        <div
+          className="h-full bg-indigo-500 transition-all duration-300 ease-out"
+          style={{ width: `${progressPct}%` }}
+        ></div>
       </div>
-      
+
       <div className="text-xs text-slate-400 font-mono truncate">
-         {">"} {status}
+        {'>'} {status}
       </div>
     </div>
   );

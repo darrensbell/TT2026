@@ -1,4 +1,4 @@
-import { 
+import {
   fetchSummaries,
   fetchPriceBandSummary,
   fetchChannelSummary,
@@ -9,7 +9,7 @@ import {
   fetchBasketSizeStats,
   fetchDailySalesStats,
   fetchEventCapacityStats,
-  fetchLifecycleStats
+  fetchLifecycleStats,
 } from './loader';
 import { getRevenueReport } from './strategies/revenueReports';
 import { getAudienceReport } from './strategies/audienceReports';
@@ -23,17 +23,17 @@ export type { ReportPayload };
 export const fetchReportData = async (code: string): Promise<ReportPayload> => {
   // Parallel fetch using ONLY optimized views - NO RAW SALES
   const [
-    summaries, 
-    priceBands, 
-    channels, 
-    hourlyStats, 
-    leadTimeStats, 
-    dowStats, 
+    summaries,
+    priceBands,
+    channels,
+    hourlyStats,
+    leadTimeStats,
+    dowStats,
     showTimeStats,
     basketStats,
     dailyStats,
     capacityStats,
-    lifecycleStats
+    lifecycleStats,
   ] = await Promise.all([
     fetchSummaries(),
     fetchPriceBandSummary(),
@@ -45,10 +45,10 @@ export const fetchReportData = async (code: string): Promise<ReportPayload> => {
     fetchBasketSizeStats(),
     fetchDailySalesStats(),
     fetchEventCapacityStats(),
-    fetchLifecycleStats()
+    fetchLifecycleStats(),
   ]);
 
-  const context: AnalyticsData = { 
+  const context: AnalyticsData = {
     summaries,
     priceBands,
     channels,
@@ -59,26 +59,32 @@ export const fetchReportData = async (code: string): Promise<ReportPayload> => {
     basketStats,
     dailyStats,
     capacityStats,
-    lifecycleStats
+    lifecycleStats,
   };
 
   // Ticket Band Report logic
   if (code === 'REV-BANDS') {
-    const tableData = priceBands.map(pb => ({
-      band: pb.price_band_name,
-      tickets: Number(pb.total_tickets),
-      revenue: Number(pb.total_revenue),
-      atp: Number(pb.total_tickets) > 0 ? Number(pb.total_revenue) / Number(pb.total_tickets) : 0
-    })).sort((a, b) => b.revenue - a.revenue);
+    const tableData = priceBands
+      .map((pb) => ({
+        band: pb.price_band_name,
+        tickets: Number(pb.total_tickets),
+        revenue: Number(pb.total_revenue),
+        atp:
+          Number(pb.total_tickets) > 0
+            ? Number(pb.total_revenue) / Number(pb.total_tickets)
+            : 0,
+      }))
+      .sort((a, b) => b.revenue - a.revenue);
 
     return {
       code,
       metricMain: `£${tableData[0]?.atp.toFixed(2) || 0}`,
       metricLabel: 'Highest Band Yield',
-      summary: 'Detailed performance audit of inventory price bands, identifying revenue distribution and volume efficiency.',
+      summary:
+        'Detailed performance audit of inventory price bands, identifying revenue distribution and volume efficiency.',
       chartType: 'TABLE',
       chartData: tableData,
-      columns: ['band', 'tickets', 'revenue', 'atp']
+      columns: ['band', 'tickets', 'revenue', 'atp'],
     };
   }
 
@@ -86,7 +92,7 @@ export const fetchReportData = async (code: string): Promise<ReportPayload> => {
   if (code.startsWith('REV-')) {
     return getRevenueReport(code, context);
   }
-  
+
   if (code.startsWith('AUD-')) {
     return getAudienceReport(code, context);
   }

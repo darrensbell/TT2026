@@ -17,6 +17,6 @@ export const LAYOUT = {
   PAGE_HEIGHT: 297,
   MARGIN_X: 10, // Tighter margins
   MARGIN_Y: 10,
-  CONTENT_WIDTH: 190, 
+  CONTENT_WIDTH: 190,
   GUTTER: 4, // Standard spacing between elements
 };
