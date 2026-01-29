@@ -1,6 +1,6 @@
 // I have read the Governance File
 import { supabase } from '../supabaseClient/client';
-import { EventSummary, Last7DaysSales, SubtotalByDateEvent } from '../types/schema';
+import { EventSummary, Last7DaysSales, SubtotalByDateEvent } from '../types';
 
 export const salesService = {
   getSummaries: async (): Promise<EventSummary[]> => {
@@ -48,7 +48,7 @@ export const salesService = {
     if (priceBands.length === 0) {
        const { data: rawSales } = await supabase.from('sales').select('price_band_name, sold_tickets, sold_gross_value').eq('event_name', eventName);
        const bandMap = new Map();
-       rawSales?.forEach(s => {
+       rawSales?.forEach((s: any) => {
           const name = s.price_band_name || 'Standard';
           const curr = bandMap.get(name) || { name, tickets: 0, revenue: 0 };
           curr.tickets += Number(s.sold_tickets || 0);
@@ -80,7 +80,7 @@ export const salesService = {
     });
 
     let runningTotal = 0;
-    const cumulative = salesHistory.map(d => {
+    const cumulative = salesHistory.map((d: any) => {
       runningTotal += Number(d.total_gross_value || 0);
       return {
         date: d.transaction_date,

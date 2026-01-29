@@ -1,7 +1,7 @@
 
 import React, { useMemo } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line } from 'recharts';
-import { WeeklyPacingMetric } from '../../../types/analytics-models';
+import { WeeklyPacingMetric } from '../../../types';
 import ChartCard from '../../../components/Cards/ChartCard';
 import { CHART_THEME, THEME_COLORS } from '../../../utils/theme';
 import CustomChartTooltip from '../../../components/Tooltips/CustomChartTooltip';

@@ -37,7 +37,7 @@ export const getEventDateRange = async (eventName: string): Promise<{ minDate: s
         .order(col, { ascending: asc })
         .limit(1)
         .maybeSingle();
-      return data ? data[col] : null;
+      return data ? (data as any)[col] : null;
     };
 
     // 1. First Transaction (On Sale)

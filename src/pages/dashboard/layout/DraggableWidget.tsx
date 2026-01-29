@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, EyeOff } from 'lucide-react';
-import { WidgetConfig } from '../../../types/schema';
+import { WidgetConfig } from '../../../types';
 import { WIDGET_REGISTRY } from './WidgetRegistry';
 
 interface Props {

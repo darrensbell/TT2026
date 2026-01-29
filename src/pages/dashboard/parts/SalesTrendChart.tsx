@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ComposedChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceArea } from 'recharts';
-import { SubtotalByDateEvent } from '../../../types/schema';
+import { SubtotalByDateEvent } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import ChartCard from '../../../components/Cards/ChartCard';
 import { getChartTheme, getColorForString } from '../../../utils/theme';

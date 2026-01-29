@@ -182,7 +182,7 @@ export const executeForecastPipeline = async (input: PipelineInput) => {
           ...aiPt,
           ai_daily: aiVal,
           cumulative_ai: freshPt?.actual_daily !== null ? null : runningAiTotal,
-          
+          cumulative_actual: null,
           actual_daily: freshPt?.actual_daily ?? null,
           mc_p10: freshPt?.mc_p10 ?? null,
           mc_p50: freshPt?.mc_p50 ?? null,

@@ -4,7 +4,7 @@ import { useDashboardData } from './hooks/useDashboardData';
 import ShowOnboardingModal from '../../components/Modals/ShowOnboardingModal';
 import { toggleEventFavorite } from '../../services/home/homeService';
 import { requestCache } from '../../services/requestCache';
-import { DashboardData as SchemaDashboardData } from '../../types/schema';
+import { DashboardData } from '../../types';
 
 const DashboardController: React.FC = () => {
   const {

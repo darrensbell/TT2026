@@ -1,5 +1,5 @@
 
-import { ViewDailySalesStats } from '../../types/data-models';
+import { ViewDailySalesStats } from '../../types';
 
 // ForecastPoint remains specific to the Prediction engine as it contains simulation data
 export interface ForecastPoint {

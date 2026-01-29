@@ -3,9 +3,7 @@ import Header from '../../../components/Layout/Header';
 import { DashboardError } from './DashboardStates';
 import { DashboardCenterControls, DashboardRightActions } from './DashboardHeaderControls';
 import DashboardGridLayout from '../layout/DashboardGridLayout';
-// Fixed: Import DashboardData from analytics-models for full property support
-import { FetchState, MissingShowDefinition, DashboardTimeRange } from '../../../types/schema';
-import { DashboardData } from '../../../types/analytics-models';
+import { FetchState, MissingShowDefinition, DashboardTimeRange, DashboardData } from '../../../types';
 import { Activity, Ticket, PoundSterling, Ghost, EyeOff, Eye } from 'lucide-react';
 import StatTile from '../../../components/Cards/StatTile';
 

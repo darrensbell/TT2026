@@ -1,4 +1,4 @@
-import { WidgetConfig } from '../../../types/schema';
+import { WidgetConfig } from '../../../types';
 
 export const DEFAULT_LAYOUT: WidgetConfig[] = [
   { id: 'card_portfolio_revenue', visible: true },

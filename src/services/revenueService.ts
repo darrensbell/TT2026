@@ -1,5 +1,5 @@
 import { supabase } from '../supabaseClient/client';
-import { EventSummary, SubtotalByDateEvent } from '../types/data-models';
+import { EventSummary, SubtotalByDateEvent } from '../types';
 
 /**
  * ITEM 11: Centralized Revenue Service

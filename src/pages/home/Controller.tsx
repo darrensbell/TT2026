@@ -12,7 +12,7 @@ import { getEventSummaries, getSalesTrends, getDailySalesStats } from '../../ser
 import { getAllShows } from '../../services/shows/getShows';
 import { toggleEventFavorite } from '../../services/home/homeService';
 import { getArchivableShows, archiveEvent, snoozeArchiveEvent } from '../../services/shows/archiveService';
-import { EventSummary, ShowDefinition, SubtotalByDateEvent, ViewDailySalesStats } from '../../types/schema';
+import { EventSummary, ShowDefinition, SubtotalByDateEvent, ViewDailySalesStats } from '../../types';
 import { requestCache } from '../../services/requestCache';
 import { calculateChange } from '../dashboard/utils/dashboardHelpers';
 import { processSalesVelocity } from '../../services/sales/advanced/pacing';

@@ -61,7 +61,7 @@ export const getSalesByChannel = async (startDate?: string): Promise<ChannelData
         name: row.channel_name,
         value: Number(row.total_tickets || 0)
       }))
-      .sort((a, b) => b.value - a.value);
+      .sort((a: any, b: any) => b.value - a.value);
   });
 };
 
@@ -80,7 +80,7 @@ export const getPriceBandMetrics = async (startDate?: string): Promise<PriceBand
         revenue: Number(row.total_revenue || 0),
         tickets: Number(row.total_tickets || 0)
       }))
-      .sort((a, b) => b.revenue - a.revenue);
+      .sort((a: any, b: any) => b.revenue - a.revenue);
   });
 };
 
@@ -123,7 +123,7 @@ export const getBookingLeadTime = async (startDate?: string): Promise<BookingLea
       bucket,
       tickets,
       order: bucketOrder[bucket]
-    })).sort((a, b) => a.order - b.order);
+    })).sort((a: any, b: any) => a.order - b.order);
   });
 };
 
@@ -138,7 +138,7 @@ export const getHourlySalesMetrics = async (startDate?: string): Promise<HourlyS
       hour: Number(row.hour_of_day),
       tickets: Number(row.total_tickets),
       revenue: Number(row.total_revenue)
-    })).sort((a, b) => a.hour - b.hour);
+    })).sort((a: any, b: any) => a.hour - b.hour);
   });
 };
 
