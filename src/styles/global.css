@@ -1,0 +1,64 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-obsidian {
+    background-color: #020617;
+  }
+  
+  .glass-card {
+    @apply bg-white/[0.02] backdrop-blur-md border border-white/[0.05] rounded-xl shadow-2xl;
+  }
+
+  .text-hud {
+    @apply text-[10px] font-black uppercase tracking-[0.3em] text-slate-500;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background-color: #020617;
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+body {
+  @apply antialiased font-sans selection:bg-red-600/40 selection:text-white;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+input, select, textarea {
+  @apply bg-white/[0.03] border-white/10 text-white focus:border-red-600 focus:ring-1 focus:ring-red-600/50 transition-all outline-none rounded-lg;
+}
+
+label {
+  @apply text-slate-500 font-black uppercase tracking-widest text-[10px];
+}
+
+/* Eliminate layout gaps */
+main {
+  @apply p-4 !important;
+}
