@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { getImportLogs } from '../../services/home/homeService';
-import { Clock, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Clock, AlertTriangle } from 'lucide-react';
 
 const DataFreshnessPulse: React.FC = () => {
   const [minutesAgo, setMinutesAgo] = useState<number | null>(null);

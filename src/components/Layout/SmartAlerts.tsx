@@ -2,9 +2,6 @@
 import React, { useState } from 'react';
 import { Bell, AlertTriangle, Ghost, AlertOctagon } from 'lucide-react';
 import { ZeroSalesShow, MissingShowDefinition } from '../../types';
-import * as RRD from 'react-router-dom';
-
-const { Link } = RRD as any;
 
 interface Props {
   ghosts: MissingShowDefinition[];

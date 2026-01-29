@@ -36,7 +36,7 @@ const EventKPIs: React.FC<Props> = ({ data }) => {
         title="Portfolio Yield" 
         value={formatCurrency(data.summary.total_gross_value)} 
         icon={PoundSterling} 
-        colorClass="bg-red-600"
+        variant="red"
         subValue={
           <div className="flex justify-between items-center mt-1 border-t border-white/5 pt-1">
             <span className="text-slate-600">Target: {formatCurrency(targets.totalRevenueTarget)}</span>
@@ -49,7 +49,7 @@ const EventKPIs: React.FC<Props> = ({ data }) => {
         title="Total Admissions" 
         value={formatNumber(data.summary.total_tickets_sold)} 
         icon={Ticket} 
-        colorClass="bg-emerald-500"
+        variant="green"
         status="good"
         subValue={
           <div className="flex justify-between items-center mt-1 border-t border-white/5 pt-1">
@@ -63,7 +63,7 @@ const EventKPIs: React.FC<Props> = ({ data }) => {
         title="Average Yield" 
         value={formatCurrency(targets.atp)} 
         icon={Zap} 
-        colorClass="bg-amber-500"
+        variant="neutral"
         subValue={
           <div className="flex justify-between items-center mt-1 border-t border-white/5 pt-1">
             <span className="text-slate-600">Remaining</span>
@@ -76,7 +76,7 @@ const EventKPIs: React.FC<Props> = ({ data }) => {
         title="Revenue Gap" 
         value={formatCurrency(targets.revenueNeeded)} 
         icon={Target} 
-        colorClass="bg-rose-500"
+        variant="red"
         status={targets.revenueNeeded <= 0 ? 'good' : 'neutral'}
         subValue={
           <div className="flex justify-between items-center mt-1 border-t border-white/5 pt-1">

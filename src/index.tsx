@@ -3,7 +3,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles/global.css';
 import App from './App';
-import { PortfolioProvider } from './context/PortfolioContext';
 
 // --- CONSOLE NOISE FILTERING ---
 const originalWarn = console.warn;
@@ -21,8 +20,6 @@ if (!rootElement) throw new Error("Could not find root element");
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <PortfolioProvider>
       <App />
-    </PortfolioProvider>
   </React.StrictMode>
 );

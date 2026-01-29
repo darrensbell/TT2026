@@ -81,7 +81,6 @@ const ForecastingDashboard: React.FC = () => {
         <>
           <ForecastingChart 
             data={forecastData} 
-            eventName={decodeURIComponent(eventName)} 
             openingDate={forecastDates.opening}
             onRefreshSimulations={refreshSimulations}
             maxRevenue={maxRevenue}

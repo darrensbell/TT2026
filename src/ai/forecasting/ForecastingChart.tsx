@@ -9,7 +9,6 @@ import OverviewView from './charts/OverviewView';
 
 interface Props {
   data: ForecastPoint[];
-  eventName: string;
   openingDate?: Date | null;
   onRefreshSimulations?: () => void;
   maxRevenue?: number;
@@ -21,7 +20,7 @@ export interface Milestone {
   snappedDate?: string;
 }
 
-const ForecastingChart: React.FC<Props> = ({ data, eventName, openingDate, onRefreshSimulations, maxRevenue }) => {
+const ForecastingChart: React.FC<Props> = ({ data, openingDate, onRefreshSimulations, maxRevenue }) => {
   const { granularity, setGranularity, safeData } = useChartData(data);
   const [showSimulations, setShowSimulations] = useState(false);
   const [viewMode, setViewMode] = useState<'overview' | 'risk'>('overview');

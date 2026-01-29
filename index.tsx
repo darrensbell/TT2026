@@ -11,7 +11,7 @@ const shouldSuppress = (args: any[]) => {
   const msg = args.map(a => {
     if (typeof a === 'string') return a;
     if (a instanceof Error) return a.message;
-    try { return String(a); } catch (e) { return ''; }
+    return String(a);
   }).join(' ');
 
   return (

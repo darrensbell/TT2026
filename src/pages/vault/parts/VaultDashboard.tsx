@@ -59,10 +59,10 @@ const VaultDashboard: React.FC<Props> = ({ loading, stats, kpis, shows, onViewAu
            </div>
 
            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <MetricCard title="Total Archived Gross" value={formatCurrency(kpis?.lifetime_gross || 0)} icon={DollarSign} colorClass="bg-amber-600" />
-              <MetricCard title="Lifetime Tickets" value={formatNumber(kpis?.lifetime_tickets || 0)} icon={TrendingUp} colorClass="bg-slate-700" />
-              <MetricCard title="Portfolio ATP" value={formatCurrency(kpis?.lifetime_atp || 0)} icon={TrendingUp} colorClass="bg-slate-700" />
-              <MetricCard title="Archived Shows" value={kpis?.archived_count || 0} icon={Archive} colorClass="bg-slate-700" />
+              <MetricCard title="Total Archived Gross" value={formatCurrency(kpis?.lifetime_gross || 0)} icon={DollarSign} variant="neutral" />
+              <MetricCard title="Lifetime Tickets" value={formatNumber(kpis?.lifetime_tickets || 0)} icon={TrendingUp} variant="neutral" />
+              <MetricCard title="Portfolio ATP" value={formatCurrency(kpis?.lifetime_atp || 0)} icon={TrendingUp} variant="neutral" />
+              <MetricCard title="Archived Shows" value={kpis?.archived_count || 0} icon={Archive} variant="neutral" />
            </div>
 
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">

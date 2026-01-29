@@ -1,6 +1,6 @@
 import React from 'react';
 import * as RRD from 'react-router-dom';
-import { ChevronRight, LayoutDashboard, Database, Activity } from 'lucide-react';
+import { ChevronRight, Activity } from 'lucide-react';
 
 const { useLocation, Link } = RRD as any;
 

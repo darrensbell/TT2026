@@ -66,7 +66,7 @@ const OverviewSection: React.FC<OverviewProps> = ({ metrics, totalRevenue, total
           title="Period Revenue" 
           value={formatCurrency(totalRevenue)} 
           icon={PoundSterling} 
-          colorClass="text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10"
+          variant="neutral"
           subValue="Gross Sales"
           trend={metrics.revenueChange >= 0 ? 'up' : 'down'}
           trendValue={`${Math.abs(metrics.revenueChange)}% vs prev`}
@@ -75,7 +75,7 @@ const OverviewSection: React.FC<OverviewProps> = ({ metrics, totalRevenue, total
           title="Tickets Sold" 
           value={formatNumber(totalTickets)} 
           icon={Ticket} 
-          colorClass="text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10"
+          variant="green"
           subValue="Admissions"
           trend={metrics.ticketsChange >= 0 ? 'up' : 'down'}
           trendValue={`${Math.abs(metrics.ticketsChange)}% vs prev`}
@@ -84,7 +84,7 @@ const OverviewSection: React.FC<OverviewProps> = ({ metrics, totalRevenue, total
           title="Global Occupancy" 
           value={`${metrics.globalOccupancy}%`} 
           icon={Layers} 
-          colorClass="text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10"
+          variant="neutral"
           subValue={
             <OccupancyBar 
               percent={metrics.globalOccupancy} 

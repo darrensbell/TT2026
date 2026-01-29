@@ -1,6 +1,5 @@
 
 import { DateSalesMetric, ForecastPoint } from '../types';
-import { ShowMetadata } from '../../../types';
 import { generateExpertForecast } from '../expertModel';
 import { runMonteCarloSimulation } from './monteCarlo';
 import { generateAiForecast } from '../aiModel';

@@ -29,7 +29,7 @@ const App: React.FC = () => {
     <ErrorBoundary>
       <ThemeProvider>
         <PortfolioProvider>
-          <HashRouter>
+          <HashRouter future={{ v7_startTransition: true }}>
             <NetworkToast />
             <LayoutShell>
               <Suspense fallback={<LoadingFallback />}>

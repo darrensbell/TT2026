@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Loader2, RefreshCw, BrainCircuit, Layers, Sliders, Settings2, Target } from 'lucide-react';
+import { Loader2, RefreshCw, BrainCircuit, Sliders, Settings2, Target } from 'lucide-react';
 import { ShowMetadata } from '../../../types';
 import IntelligenceManager from './IntelligenceManager';
 

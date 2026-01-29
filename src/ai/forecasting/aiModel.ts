@@ -155,10 +155,7 @@ export const generateAiForecast = async (
       }
     });
 
-    let result;
-    try {
-        result = JSON.parse(response.text?.trim() || "{}");
-    } catch (e) { throw new Error("JSON Parse Failed"); }
+    const result = JSON.parse(response.text?.trim() || "{}");
 
     // --- NORMALIZATION ---
     const aiMap = new Map<string, number>();

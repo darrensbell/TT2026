@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Plus, Trash2, Calendar, Tag, Percent, ArrowRight, ShieldCheck, Globe, Edit2, X, Check, Save, MapPin } from 'lucide-react';
+import { Plus, Trash2, Calendar, Globe, Edit2, X, Save, MapPin, ShieldCheck } from 'lucide-react';
 import { 
   getForecastingRules, addForecastingRule, updateForecastingRule, deleteForecastingRule, 
   getMarketingEvents, addMarketingEvent, updateMarketingEvent, deleteMarketingEvent,
@@ -18,7 +18,6 @@ const IntelligenceManager: React.FC<Props> = ({ eventName, onClose, onRefresh })
   const [activeTab, setActiveTab] = useState<'timeline' | 'rules'>('timeline');
   const [rules, setRules] = useState<ForecastingRule[]>([]);
   const [events, setEvents] = useState<MarketingEvent[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // --- EDITING STATE ---
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
@@ -38,14 +37,12 @@ const IntelligenceManager: React.FC<Props> = ({ eventName, onClose, onRefresh })
   const [ruleScope, setRuleScope] = useState<'GLOBAL' | 'LOCAL'>('GLOBAL');
 
   const fetchData = async () => {
-    setLoading(true);
     const [r, e] = await Promise.all([
         getForecastingRules(eventName),
         getMarketingEvents(eventName)
     ]);
     setRules(r);
     setEvents(e);
-    setLoading(false);
   };
 
   useEffect(() => {

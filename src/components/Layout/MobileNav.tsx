@@ -1,7 +1,7 @@
 
 import React from 'react';
 import * as RRD from 'react-router-dom';
-import { Home, LayoutDashboard, Settings, Sparkles, Archive } from 'lucide-react';
+import { Home, LayoutDashboard, Sparkles, Archive, Settings } from 'lucide-react';
 
 const { Link, useLocation } = RRD as any;
 
