@@ -8,20 +8,22 @@ const originalWarn = console.warn;
 const originalError = console.error;
 
 const shouldSuppress = (args: any[]) => {
-  const msg = args.map(a => {
-    if (typeof a === 'string') return a;
-    if (a instanceof Error) return a.message;
-    return String(a);
-  }).join(' ');
+  const msg = args
+    .map((a) => {
+      if (typeof a === 'string') return a;
+      if (a instanceof Error) return a.message;
+      return String(a);
+    })
+    .join(' ');
 
   return (
-    msg.includes("chart should be greater than 0") ||
-    msg.includes("width(-1)") ||
-    msg.includes("height(-1)") ||
-    msg.includes("width(0)") ||
-    msg.includes("height(0)") ||
-    msg.includes("defaultProps will be removed") ||
-    msg.includes("The width(-1) and height(-1)")
+    msg.includes('chart should be greater than 0') ||
+    msg.includes('width(-1)') ||
+    msg.includes('height(-1)') ||
+    msg.includes('width(0)') ||
+    msg.includes('height(0)') ||
+    msg.includes('defaultProps will be removed') ||
+    msg.includes('The width(-1) and height(-1)')
   );
 };
 
@@ -36,7 +38,7 @@ console.error = (...args) => {
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
-  throw new Error("Could not find root element to mount to");
+  throw new Error('Could not find root element to mount to');
 }
 
 const root = ReactDOM.createRoot(rootElement);

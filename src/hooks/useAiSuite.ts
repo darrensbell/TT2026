@@ -9,9 +9,8 @@ import {
 } from '../services/analytics/fetchReportData';
 
 export const useAiSuite = () => {
-  const [modules, setModules] = useState<AIModuleDefinition[]>(
-    AI_MODULE_REGISTRY
-  );
+  const [modules, setModules] =
+    useState<AIModuleDefinition[]>(AI_MODULE_REGISTRY);
   const [selectedModule, setSelectedModule] =
     useState<AIModuleDefinition | null>(null);
   const [reportData, setReportData] = useState<ReportPayload | null>(null);
@@ -25,24 +24,27 @@ export const useAiSuite = () => {
     );
   }, []);
 
-  const handleViewReport = useCallback(async (code: string) => {
-    const moduleDef = modules.find((m) => m.code === code);
-    if (!moduleDef) return;
+  const handleViewReport = useCallback(
+    async (code: string) => {
+      const moduleDef = modules.find((m) => m.code === code);
+      if (!moduleDef) return;
 
-    setSelectedModule(moduleDef);
-    setIsReportModalOpen(true);
-    setLoading(true);
-    setReportData(null);
+      setSelectedModule(moduleDef);
+      setIsReportModalOpen(true);
+      setLoading(true);
+      setReportData(null);
 
-    try {
-      const data = await fetchReportData(code);
-      setReportData(data);
-    } catch (err) {
-      console.error('Failed to fetch report:', err);
-    } finally {
-      setLoading(false);
-    }
-  }, [modules]);
+      try {
+        const data = await fetchReportData(code);
+        setReportData(data);
+      } catch (err) {
+        console.error('Failed to fetch report:', err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [modules]
+  );
 
   const handleDeepAnalysis = useCallback(
     async (query: string): Promise<string> => {

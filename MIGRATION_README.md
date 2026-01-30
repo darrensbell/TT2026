@@ -9,6 +9,7 @@ Follow these steps exactly to move the application from the AI Studio sandbox to
 ---
 
 ## 1. Environment Variable Configuration
+
 Firebase Hosting serves static assets. Since there is no runtime server to read `process.env`, Vite injects variables at **build time**.
 
 1.  Create a file named `.env.production` in the project root.
@@ -20,11 +21,12 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 VITE_GEMINI_API_KEY=your_gemini_api_key
 ```
 
-*Note: The app logic in `src/supabaseClient/client.ts` and `ai/core/client.ts` is already configured to prioritize these variables.*
+_Note: The app logic in `src/supabaseClient/client.ts` and `ai/core/client.ts` is already configured to prioritize these variables._
 
 ---
 
 ## 2. Configuration File Fixes (CommonJS Conflict)
+
 Ensure your build tool configuration files use the `.cjs` extension to avoid the `ReferenceError: module is not defined` error in ESM projects:
 
 1. Rename `postcss.config.js` to `postcss.config.cjs`.
@@ -35,6 +37,7 @@ The content remains the same, but the extension tells Node.js to treat them as C
 ---
 
 ## 3. Dependencies & Build
+
 1.  Open your terminal in the project folder.
 2.  Install all required packages:
     ```bash
@@ -49,7 +52,9 @@ The content remains the same, but the extension tells Node.js to treat them as C
 ---
 
 ## 4. Firebase Initialization
+
 If you haven't initialized Firebase in this folder:
+
 1.  Install Firebase CLI: `npm install -g firebase-tools`
 2.  Login: `firebase login`
 3.  Initialize: `firebase init hosting`
@@ -61,7 +66,9 @@ If you haven't initialized Firebase in this folder:
 ---
 
 ## 5. Deployment
+
 Run the deployment command:
+
 ```bash
 firebase deploy --only hosting
 ```
@@ -69,6 +76,7 @@ firebase deploy --only hosting
 ---
 
 ## 6. Post-Migration Verification
+
 - **White Screen:** If you see a white screen, check the browser console. If it says `404 Not Found` for `/src/index.tsx`, your `index.html` is likely the sandbox version. Ensure you are using the production-ready `index.html` that points to the bundled assets.
-- **API Key Errors:** If Supabase or AI features fail, verify that the `.env.production` file was present *during* the `npm run build` step. If you change keys, you must rebuild.
+- **API Key Errors:** If Supabase or AI features fail, verify that the `.env.production` file was present _during_ the `npm run build` step. If you change keys, you must rebuild.
 - **Routing:** Deep links (e.g., `/event/Hamilton`) require the `rewrites` section in `firebase.json` to point to `/index.html`.

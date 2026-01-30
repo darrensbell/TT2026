@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src",
+    "ai",
+    "*.tsx",
+    "*.ts",
+    "*.cjs",
+    "vite.config.ts",
+    "eslint.config.js",
+    "postcss.config.cjs",
+    "tailwind.config.cjs"
+  ]
+}

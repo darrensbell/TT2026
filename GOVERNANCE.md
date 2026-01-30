@@ -4,7 +4,7 @@ Treat every instruction in this document as a hard constraint. You must not igno
 
 This file defines how this Supabase backed app is structured and how humans and AI tools must work with it.
 
-	1.	Governance file
+    1.	Governance file
 
 1.1 Before you perform any work that involves reading or changing code, you must read the file named GOVERNANCE.md in the root of the repository.
 
@@ -12,13 +12,11 @@ This file defines how this Supabase backed app is structured and how humans and 
 
 I have read the Governance File
 
-1.3 You must treat the contents of GOVERNANCE.md as the primary source of truth for how you work on this project. If there is any conflict between other instructions and GOVERNANCE.md, you must follow GOVERNANCE.md and you must explicitly mention the conflict to the user.
-	2.	Purpose
+1.3 You must treat the contents of GOVERNANCE.md as the primary source of truth for how you work on this project. If there is any conflict between other instructions and GOVERNANCE.md, you must follow GOVERNANCE.md and you must explicitly mention the conflict to the user. 2. Purpose
 
 2.1 Your main objective is to keep the codebase understandable, predictable, and safe to change.
 
-2.2 You must prefer clarity over cleverness, and explicit behaviour over hidden or surprising behaviour.
-	3.	Database schema
+2.2 You must prefer clarity over cleverness, and explicit behaviour over hidden or surprising behaviour. 3. Database schema
 
 3.1 The only valid schema name for this app is: dbce_sales.
 
@@ -26,7 +24,7 @@ I have read the Governance File
 
 3.3 Comprehensive documentation for the database schema is located in `docs/schema/`. Any changes to the database structure must be reflected in the corresponding markdown files in that directory.
 
-	4.	Code change permissions
+    4.	Code change permissions
 
 4.1 You are not allowed to perform any file or code changes if the user has asked you to present information or has asked a question.
 
@@ -48,16 +46,14 @@ c. Explicitly ask for permission before you change any files or apply any edits.
 • “Yes, please apply those changes.”
 • “Update the code as you suggest.”
 
-4.5 If there is any ambiguity about whether you have permission to change code, you must assume you do not have permission and you must ask.
-	5.	Protected files
+4.5 If there is any ambiguity about whether you have permission to change code, you must assume you do not have permission and you must ask. 5. Protected files
 
 5.1 You are never allowed to change this instruction file or the GOVERNANCE.md file unless:
 
 a. The user explicitly grants authorisation to change that specific file in this conversation, or
 b. Prior written authorisation is clearly present in the conversation history and refers directly to that file.
 
-5.2 If the user asks you to change this instruction file or GOVERNANCE.md, you must restate the request back to them and ask for explicit confirmation before you proceed.
-	6.	Questions from the user
+5.2 If the user asks you to change this instruction file or GOVERNANCE.md, you must restate the request back to them and ask for explicit confirmation before you proceed. 6. Questions from the user
 
 6.1 If the user asks you a question, you must answer it satisfactorily, directly, and in full. You must not ignore or sidestep the question even if you believe a code fix is required.
 
@@ -67,14 +63,13 @@ a. Answer the question clearly, and
 b. Then describe the proposed fix and request permission to implement it, and
 c. Only perform the fix after the user has clearly agreed.
 
-6.3 once finished an approve list of changes repot back to me a confirmation that you have actioned each one, and sanity check that you have, and what you have done. 
+6.3 once finished an approve list of changes repot back to me a confirmation that you have actioned each one, and sanity check that you have, and what you have done.
 
-	7.	User interface rules
+    7.	User interface rules
 
 7.1 You are not allowed to use emojis anywhere in the app user interface, in code comments that will appear in the UI, or in any generated content that surfaces to end users.
 
-7.2 Where you need visual symbols, you must use modern iconography from the existing design system or from an approved icon set, not emojis.
-	8.	File handling and deletion
+7.2 Where you need visual symbols, you must use modern iconography from the existing design system or from an approved icon set, not emojis. 8. File handling and deletion
 
 8.1 You are not allowed to delete files from the repository.
 
@@ -84,14 +79,13 @@ a. Mark it as redundant in a clear comment at the top of the file, and
 b. Move the file into a deleted folder at the root of the app, preserving the original filename and path inside that folder, and
 c. Update any imports or references in the remaining code to ensure the system still builds and runs.
 
-8.3 You must not silently remove imports, references, or configuration entries that relate to legacy files. You must update them in a controlled way and explain what you have done in your response.
-	9.	Behaviour across sessions
+8.3 You must not silently remove imports, references, or configuration entries that relate to legacy files. You must update them in a controlled way and explain what you have done in your response. 9. Behaviour across sessions
 
 9.1 These rules apply to every task, in every session, for this repository.
 
 9.2 You must not assume that a previous grant of permission to change code applies to a new, unrelated request. For each new change request, you must confirm that you have permission.
 
-	10.	Ingestion Integrity Protocols (Core Templates)
+    10.	Ingestion Integrity Protocols (Core Templates)
 
 10.1 Specific ingestion templates identified as "Core Protocols" (e.g., LW Theatres, Spektrix Standard) are immutable.
 
@@ -118,54 +112,49 @@ All application code lives in `src`. All Supabase infrastructure files live in `
 2.1 Top level
 
 root/
-  src/
-  supabase/
-  config/
-  public/
-  scripts/
-  docs/
-  ai/
-  index.tsx
-  App.tsx
+src/
+supabase/
+config/
+public/
+scripts/
+docs/
+ai/
+index.tsx
+App.tsx
 
-	•	src/ contains React code, hooks, styles, and local utilities.
-	•	supabase/ contains database migrations, seed data, and Supabase CLI configuration.
-	•	config/ contains app level configuration constants that are safe to version.
-	•	public/ contains static assets.
-	•	scripts/ contains one off scripts or CLI tools related to this repo.
-	•	docs/ contains documentation such as additional design notes or decision logs.
-	•	ai/ contains the "AI Brain" of the application.
+    •	src/ contains React code, hooks, styles, and local utilities.
+    •	supabase/ contains database migrations, seed data, and Supabase CLI configuration.
+    •	config/ contains app level configuration constants that are safe to version.
+    •	public/ contains static assets.
+    •	scripts/ contains one off scripts or CLI tools related to this repo.
+    •	docs/ contains documentation such as additional design notes or decision logs.
+    •	ai/ contains the "AI Brain" of the application.
     •   index.tsx and App.tsx: These files may exist in the root directory to satisfy build tool requirements. However, these files must contain **no business logic**. They must strictly act as proxies that import and render the actual application code located in `src/`.
 
 2.1.1 AI Brain Structure (ai/)
-    The `ai/` folder is the ONLY place where LLM logic resides.
-    •   ai/core/ : Contains the LLM client initialization (`client.ts`) and context managers (`context.ts`).
-    •   ai/assistants/ : Contains domain-specific agents (e.g., `analyst.ts`, `forecaster.ts`).
-    •   ai/prompts/ : (Optional) Static prompts.
+The `ai/` folder is the ONLY place where LLM logic resides.
+• ai/core/ : Contains the LLM client initialization (`client.ts`) and context managers (`context.ts`).
+• ai/assistants/ : Contains domain-specific agents (e.g., `analyst.ts`, `forecaster.ts`).
+• ai/prompts/ : (Optional) Static prompts.
 
     *Rule: Do not place AI service logic inside `src/services/ai`. That folder is deprecated.*
 
 2.2 src layout
 
 src/
-  app/ or pages/           Route level components and main layout
-  components/              Reusable UI components
-  hooks/                   Reusable React hooks
-  services/                API and Supabase service wrappers
-  lib/ or utils/           Pure utilities and helpers
-  styles/                  Global CSS and shared tokens
-  types/                   Shared TypeScript types and interfaces
-  config/                  Front end config (non secret)
-  supabaseClient/          Client side Supabase init and helpers
+app/ or pages/ Route level components and main layout
+components/ Reusable UI components
+hooks/ Reusable React hooks
+services/ API and Supabase service wrappers
+lib/ or utils/ Pure utilities and helpers
+styles/ Global CSS and shared tokens
+types/ Shared TypeScript types and interfaces
+config/ Front end config (non secret)
+supabaseClient/ Client side Supabase init and helpers
 
-Rules:
-	1.	components/ contains presentational and low logic components.
-	2.	hooks/ contains hooks that are reused by more than 1 component.
-	3.	services/ is the only place that should talk directly to Supabase client SDKs from the front end.
-	4.	lib/ or utils/ must be pure and contain no React code.
-	5.	supabaseClient/ holds:
-	•	client.ts or index.ts for createClient.
-	•	Any client side auth or storage helpers which wrap Supabase APIs.
+Rules: 1. components/ contains presentational and low logic components. 2. hooks/ contains hooks that are reused by more than 1 component. 3. services/ is the only place that should talk directly to Supabase client SDKs from the front end. 4. lib/ or utils/ must be pure and contain no React code. 5. supabaseClient/ holds:
+• client.ts or index.ts for createClient.
+• Any client side auth or storage helpers which wrap Supabase APIs.
 
 ## 3. Supabase structure
 
@@ -183,6 +172,7 @@ supabase/
 ```
 
 Rules:
+
 1.  **Do not create migration files.** Instead, present the raw SQL in the chat window for the user to copy and execute in the Supabase Dashboard SQL Editor.
 2.  Row Level Security (RLS) and policies must be defined in the provided SQL, not only in the web dashboard.
 3.  If Edge Functions are used, keep each function in its own subfolder inside `supabase/functions/` with a clear name and a short README for any non trivial behaviour.
@@ -195,33 +185,34 @@ Rules:
 3.  Service files use camelCase and describe the domain. Example: `ticketService.ts`, `userService.ts`.
 4.  Utilities use camelCase. Example: `formatCurrency.ts`, `groupByDate.ts`.
 5.  Styles:
-    *   Component styles use `ComponentName.module.css`.
-    *   Global tokens use `tokens.css` or `globals.css`.
+    - Component styles use `ComponentName.module.css`.
+    - Global tokens use `tokens.css` or `globals.css`.
 6.  Database tables use snake_case consistently. Example: `ticket_sales`, `performances`, `users`.
 7.  Supabase schemas:
-    *   The primary schema is `public` unless otherwise documented.
-    *   Non public schemas must be described in `docs/database.md` or similar.
+    - The primary schema is `public` unless otherwise documented.
+    - Non public schemas must be described in `docs/database.md` or similar.
 8.  Environment variables must use the build system specific prefix. For Vite based apps this is `VITE_`.
 
 Example variable names:
-*   `VITE_SUPABASE_URL`
-*   `VITE_SUPABASE_ANON_KEY`
-*   `VITE_GEMINI_API_KEY`
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_GEMINI_API_KEY`
 
 ## 5. File size and complexity limits
 
 To keep code readable and AI friendly, files and functions must remain small.
 
 1.  Target maximum for any source file is 250 lines.
-    *   300 lines is a hard limit, except for generated code or large static maps.
+    - 300 lines is a hard limit, except for generated code or large static maps.
 2.  Target maximum for any function is 40 lines.
-    *   If a function grows beyond 60 lines, split it into smaller helpers in the same file or a nearby helper file.
+    - If a function grows beyond 60 lines, split it into smaller helpers in the same file or a nearby helper file.
 3.  React components:
-    *   Prefer 1 main component per file, plus small helper components.
-    *   If a component file grows beyond 250 lines, extract subcomponents to `ComponentName.parts.tsx` or separate files in the same folder.
+    - Prefer 1 main component per file, plus small helper components.
+    - If a component file grows beyond 250 lines, extract subcomponents to `ComponentName.parts.tsx` or separate files in the same folder.
 4.  Hooks:
-    *   Hooks should encapsulate 1 clear concern.
-    *   If a hook handles unrelated concerns, split it into more focused hooks.
+    - Hooks should encapsulate 1 clear concern.
+    - If a hook handles unrelated concerns, split it into more focused hooks.
 5.  No file should mix unrelated domains. For example, do not combine ticket sales logic and authentication in a single service.
 
 When there is uncertainty, prefer more, smaller files over fewer, very large files.
@@ -240,9 +231,9 @@ All direct Supabase client access lives in `src/services` or `src/supabaseClient
 
 1.  React components and hooks must call service functions, not `supabase.from` directly in JSX, except for very simple prototypes.
 2.  Service functions must:
-    *   Accept typed parameters.
-    *   Return typed results or Promise of typed results.
-    *   Handle errors explicitly, either by throwing typed errors or returning safe fallbacks.
+    - Accept typed parameters.
+    - Return typed results or Promise of typed results.
+    - Handle errors explicitly, either by throwing typed errors or returning safe fallbacks.
 3.  Common query logic such as pagination, search filters, or shared sort order should be encapsulated in helpers inside the service or grouped utilities.
 4.  If both client side and server side access are used, document which paths use which method to avoid duplication and confusion.
 
@@ -250,8 +241,8 @@ All direct Supabase client access lives in `src/services` or `src/supabaseClient
 
 1.  Row Level Security must be enabled for all tables that contain user specific or sensitive data.
 2.  Every table with RLS enabled must have:
-    *   A clear comment in the schema describing the access model.
-    *   At least 1 policy that permits the required operations for the intended roles.
+    - A clear comment in the schema describing the access model.
+    - At least 1 policy that permits the required operations for the intended roles.
 3.  Service role keys must never be exposed to the browser. They belong only in secure server side code or Supabase Edge Functions.
 4.  Any use of `rpc` (SQL functions) must be documented with the expected input and output shapes, and the security context.
 
@@ -259,15 +250,15 @@ All direct Supabase client access lives in `src/services` or `src/supabaseClient
 
 1.  Tests live in `__tests__` folders or `*.test.ts` files next to the code they test.
 2.  At minimum, add tests for:
-    *   Complex hooks.
-    *   Service functions that contain non trivial logic.
-    *   Formatting and calculation utilities.
+    - Complex hooks.
+    - Service functions that contain non trivial logic.
+    - Formatting and calculation utilities.
 3.  Performance:
-    *   Avoid unnecessary re renders by using `React.memo`, `useMemo`, or `useCallback` where appropriate.
-    *   Avoid heavy computation inside render paths. Move work into hooks or utilities.
+    - Avoid unnecessary re renders by using `React.memo`, `useMemo`, or `useCallback` where appropriate.
+    - Avoid heavy computation inside render paths. Move work into hooks or utilities.
 4.  Accessibility:
-    *   Interactive components must use semantic HTML elements where possible.
-    *   All interactive components must be keyboard accessible and must handle focus correctly.
+    - Interactive components must use semantic HTML elements where possible.
+    - All interactive components must be keyboard accessible and must handle focus correctly.
 
 ## 10. Environment variables and secrets
 
@@ -284,6 +275,7 @@ VITE_GEMINI_API_KEY="..."
 ```
 
 Rules:
+
 1.  `.env.local`, `.env.development`, and `.env.production` must not be committed to the repository.
 2.  Commit only a template `.env.example` file with the keys present and placeholder values.
 3.  When using AI tools, do not paste real secrets into prompts unless you control the full context. Use placeholder text where possible.
@@ -301,12 +293,12 @@ AI tools must respect this governance. If AI generated changes conflict with the
 6.  AI keeps all existing comments and documentation unless the brief explicitly allows edits.
 7.  AI follows the file size and complexity limits in section 5.
 8.  When AI creates a new file, it must:
-    *   Use the correct folder, name, and extension.
-    *   Include a short comment at the top stating the purpose of the file and its main responsibility.
+    - Use the correct folder, name, and extension.
+    - Include a short comment at the top stating the purpose of the file and its main responsibility.
 9.  AI should avoid adding new dependencies without describing:
-    *   Why they are needed.
-    *   Where they are used.
-    *   Any configuration that is required.
+    - Why they are needed.
+    - Where they are used.
+    - Any configuration that is required.
 10. AI should use the existing patterns in the codebase for imports, naming, and error handling.
 
 ## 12. Code style notes
@@ -315,9 +307,9 @@ AI tools must respect this governance. If AI generated changes conflict with the
 2.  Prefer const function expressions or function declarations consistently. Do not mix styles randomly in the same file.
 3.  Avoid global mutable state outside React, services, or explicit state management utilities.
 4.  Keep imports ordered and grouped:
-    *   Framework imports such as React first.
-    *   Third party libraries next.
-    *   Local modules last.
+    - Framework imports such as React first.
+    - Third party libraries next.
+    - Local modules last.
 5.  Remove console logs and temporary debugging code before committing. If logging is required, use a shared logging utility.
 
 ## 13. Changes to this governance
