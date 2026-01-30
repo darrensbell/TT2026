@@ -1,3 +1,9 @@
+/*
+ * DEPRECATION NOTICE
+ * This file is deprecated and will be removed in a future version.
+ * Reason: Renamed to AiSuitePage.tsx for clarity and better component description.
+ * Date: 2024-08-01
+ */
 import React, { useState } from 'react';
 import AiCatalogView from './parts/CatalogView';
 import ReportModal from './parts/ReportModal';

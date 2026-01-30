@@ -1,8 +1,8 @@
 import React from 'react';
-import AiController from './Controller';
+import AiSuitePage from './AiSuitePage';
 
 const AiSuiteRoute: React.FC = () => {
-  return <AiController />;
+  return <AiSuitePage />;
 };
 
 export default AiSuiteRoute;
